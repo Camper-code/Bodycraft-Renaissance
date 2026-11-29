@@ -26,6 +26,7 @@ public final class RuntimeQa {
     public RuntimeQa() {
         NeoForge.EVENT_BUS.addListener(this::client);
         NeoForge.EVENT_BUS.addListener(this::server);
+        if(Boolean.getBoolean("renaissance.qa.video"))NeoForge.EVENT_BUS.addListener(VideoQa::frame);
     }
     static Object get(Object o, String n) throws Exception {
         Field f = (o instanceof Class<?> c ? c : o.getClass()).getDeclaredField(n);
@@ -131,7 +132,7 @@ public final class RuntimeQa {
         if (failed || mc.player==null || mc.level==null) return;
         if(mc.player.getName().getString().equals("RenaissanceGuest")){try{GuestQa.client(mc);}catch(Exception ex){failure(ex);}return;}
         try {
-            if(state>=12&&state<20){LightingQa.client(mc);return;}
+            if(state>=12&&state<20){if(Boolean.getBoolean("renaissance.qa.video"))VideoQa.client(mc);else LightingQa.client(mc);return;}
             if(state==30&&++enemyTicks>30){
                 Object subjects=get(Class.forName("com.artem.dryline.client.EnemyFrames"),"subjects");
                 if(!((java.util.List<?>)subjects).isEmpty()&&!damageRequested){
