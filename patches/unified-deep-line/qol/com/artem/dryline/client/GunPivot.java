@@ -24,7 +24,7 @@ public final class GunPivot {
   boolean reload=BodyMotion.reloadPoseWeight()>0;
   float ads=(float)Mth.smoothstep(Mth.clamp(IClientPlayerGunOperator.fromLocalPlayer(player).getClientAimingProgress(1f),0f,1f));
   if(!reload&&sampled){x=Mth.lerp(ads,center.x,x);y=Mth.lerp(ads,center.y,y);z=Mth.lerp(ads,center.z,z);}
-  if(!reload)pose.translate(0f,-.08f*(1f-ads),0f);
+  if(!reload)pose.translate(-.08f*(1f-ads),.12f*(1f-ads),-.35f*(1f-ads));
   pose.rotateAround(rotation,x,y,z);
   inverseHead.set(pose.last().pose()).invert();awaiting=!reload&&player==Minecraft.getInstance().player;
  }

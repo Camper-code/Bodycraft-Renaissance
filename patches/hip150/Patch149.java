@@ -1,0 +1,4 @@
+import java.nio.file.*;import org.objectweb.asm.*;import org.objectweb.asm.tree.*;
+public class Patch149{public static void main(String[] a)throws Exception{Path p=Path.of(a[0]);ClassNode c=new ClassNode();new ClassReader(Files.readAllBytes(p)).accept(c,0);int count=0;
+for(MethodNode m:c.methods)if(m.name.equals("followWeapon"))for(AbstractInsnNode i:m.instructions.toArray())if(i instanceof LdcInsnNode l&&l.cst instanceof Float f){if(f==.85f){l.cst=1.7f;count++;}if(f==.55f){l.cst=1.1f;count++;}}
+if(count!=2)throw new AssertionError(count);ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(w);Files.write(p,w.toByteArray());}}
