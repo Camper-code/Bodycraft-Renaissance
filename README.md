@@ -99,7 +99,7 @@ Under fire your hands stop being steady. When a fight gets close, reloads go wro
 
 In the existing launcher open **Settings → Updates → Update source**, paste
 `https://github.com/Camper-code/Bodycraft-Renaissance/releases/latest/download/bodycraft-update.json`
-and save. The game release is **Renaissance 1.4.2** (numeric versions are required by the launcher).
+and save. The game release is **Renaissance 1.4.3** (numeric versions are required by the launcher).
 Official download buttons below install the upstream launcher; they do not automatically select this fork.
 
 ## Install

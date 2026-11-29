@@ -17,7 +17,7 @@ def main():
     p.add_argument('--out', type=pathlib.Path, required=True)
     p.add_argument('--work', type=pathlib.Path, default=pathlib.Path('/tmp/bodycraft-unified-build'))
     p.add_argument('--green-tablet', action='store_true')
-    p.add_argument('--version', default='1.4.2')
+    p.add_argument('--version', default='1.4.3')
     a = p.parse_args()
     if sha(a.baseline) != BASE_SHA: raise SystemExit('Wrong baseline jar; refusing to patch')
     java_home = pathlib.Path(os.environ.get('JAVA_HOME', '/opt/homebrew/opt/openjdk'))

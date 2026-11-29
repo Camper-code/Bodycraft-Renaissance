@@ -111,6 +111,7 @@ public final class RuntimeQa {
                 Object ui=ctor.newInstance(status); set(ui,"tab",0);
                 mc.setScreen((Screen)ui); state=2;clientTicks=0;
             }
+            if(state==2) for(var child:mc.screen.children()) if(child instanceof Button b && b.getMessage().getString().equals("Start match")) b.setFocused(true);
             if(state==2 && ++clientTicks>40) {
                 List<String> buttons=mc.screen.children().stream().filter(x->x instanceof Button).map(x->((Button)x).getMessage().getString()).toList();
                 System.out.println("[Renaissance QA] buttons="+buttons);

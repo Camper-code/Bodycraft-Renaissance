@@ -288,6 +288,7 @@ public final class Patch implements Opcodes {
                     subtitles++;
                 }
                 if(i instanceof LdcInsnNode ldc && ldc.cst instanceof Integer v && palette.containsKey(v)) {ldc.cst=palette.get(v);replacements++;}
+                if(i instanceof IntInsnNode small && (small.getOpcode()==SIPUSH||small.getOpcode()==BIPUSH) && palette.containsKey(small.operand)) {m.instructions.set(i,new LdcInsnNode(palette.get(small.operand)));replacements++;}
                 if(file.equals("TabletHands$ScreenLight.class")&&m.name.equals("tint")&&i instanceof LdcInsnNode ldc&&ldc.cst instanceof Float v) {
                     if(v==0.5490196f)ldc.cst=0.0f;
                     else if(v==0.5803921f)ldc.cst=0.4f;
