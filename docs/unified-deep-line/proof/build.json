@@ -1,0 +1,14 @@
+{
+  "baselineSha256": "cdc906d20402e6101fc8bb7051b1d100a19e107b868814d05a523a01815fc5b0",
+  "sha256": "0fb9e0b78fd88fa747cdc603de77156f16e01c2a1bc0d438627bab547d76ea02",
+  "changedEntries": [
+    "META-INF/neoforge.mods.toml",
+    "assets/dry_line/lang/en_us.json",
+    "com/artem/dryline/DeepLine.class",
+    "com/artem/dryline/DeepOperation.class",
+    "com/artem/dryline/Match.class",
+    "com/artem/dryline/client/OperationsScreen.class",
+    "net/campstudio/renaissance/Sectors.class"
+  ],
+  "runtimeVerified": false
+}

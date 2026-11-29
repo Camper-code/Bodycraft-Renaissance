@@ -1,0 +1,58 @@
+[Renaissance QA] buttons=[Mission, Primary, Sidearm, Attachments, Gadget, Uniforms, Changelogs, Close, Start match, Test on range, ‹  Back, 3 sectors, Normal, Current game, Network, Settings]
+[Renaissance QA] PASS operation selector absent from UI
+[Renaissance QA] PASS sector count control retained
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[0]
+[11:44:04] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: wide trenches 5 x 5, 6 enemy markers, 20 posts
+[Renaissance QA] PASS type 0 generated
+[Renaissance QA] PASS type 0 unified HUD code
+[Renaissance QA] PASS type 0 spawn and exit
+[Renaissance QA] PASS type 0 enemy markers
+[Renaissance QA] type=0 rooms=0 areas=0
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[1]
+[11:44:04] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: 5 rooms ([church_crypt_b, mine_gallery, command_dugout, command_dugout_b, ruined_house]), 42 enemy markers
+[Renaissance QA] PASS type 1 generated
+[Renaissance QA] PASS type 1 unified HUD code
+[Renaissance QA] PASS type 1 spawn and exit
+[Renaissance QA] PASS type 1 enemy markers
+[Renaissance QA] type=1 rooms=5 areas=5
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[2]
+[Renaissance QA] screenshot Saved screenshot as renaissance-menu.png
+[11:44:04] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: high-rise of 3 storeys ([ground_porters_lodge, floor_hospital, floor_command, roof_radio_mast]), 23 enemy markers, 15 sniper nests
+[Renaissance QA] PASS type 2 generated
+[Renaissance QA] PASS type 2 unified HUD code
+[Renaissance QA] PASS type 2 spawn and exit
+[Renaissance QA] PASS type 2 enemy markers
+[Renaissance QA] type=2 rooms=3 areas=3
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[3]
+[11:44:05] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: bunker descent of 5 levels ([tech_entry_lift, tech_pump_sump, deep_war_room, deep_archives, upper_bottom_goods_lift]), 39 enemy markers
+[Renaissance QA] PASS type 3 generated
+[Renaissance QA] PASS type 3 unified HUD code
+[Renaissance QA] PASS type 3 spawn and exit
+[Renaissance QA] PASS type 3 enemy markers
+[Renaissance QA] type=3 rooms=5 areas=5
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[4]
+[11:44:05] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: metro chain of 20 ([metro_works_train, metro_inspection_dolly^, metro_iron_rings, metro_civil_shelter^, metro_seep, metro_cable_run^, metro_blue_mouth, metro_booking_hall, metro_last_waiting_room, metro_fan_throat, metro_drain_sump^, metro_ballast_cart, metro_seep^, metro_cable_vault^, metro_inspection_dolly, metro_ochre_mouth, metro_duty_office, metro_tiled_throat, metro_iron_rings, metro_pressure_gate]), 37 enemy markers
+[Renaissance QA] PASS type 4 generated
+[Renaissance QA] PASS type 4 unified HUD code
+[Renaissance QA] PASS type 4 spawn and exit
+[Renaissance QA] PASS type 4 enemy markers
+[Renaissance QA] type=4 rooms=20 areas=4
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[5]
+[11:44:05] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: favela maze 6 x 5, exit reachable true, 95 enemy markers
+[Renaissance QA] PASS type 5 generated
+[Renaissance QA] PASS type 5 unified HUD code
+[Renaissance QA] PASS type 5 spawn and exit
+[Renaissance QA] PASS type 5 enemy markers
+[Renaissance QA] type=5 rooms=30 areas=9
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[2, 5, 0, 4, 1]
+[11:44:05] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: high-rise of 5 storeys ([ground_post_office, floor_shored, floor_communal, floor_hospital, floor_command, roof_water_tank]), 40 enemy markers, 15 sniper nests
+[Renaissance QA] PASS normal match start creates unified run
+[Renaissance QA] screenshot Saved screenshot as renaissance-game.png
+[11:44:12] [Server thread/INFO] [co.ar.dr.Match/]: Deep Line sector 1: 20 guards from 55 enemy markers and 0 posts
+[Renaissance QA] PASS actual live combat phase reached
+[Renaissance QA] PASS player belongs to run
+[11:44:19] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 2: favela maze 6 x 6, exit reachable true, 117 enemy markers
+[Renaissance QA] PASS extraction enters next independent sector
+[Renaissance QA] PASS next sector has exit
+[Renaissance QA] COMPLETE
+[Renaissance QA] screenshot Saved screenshot as renaissance-transition.png
