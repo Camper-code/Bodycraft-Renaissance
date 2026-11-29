@@ -19,7 +19,7 @@ def writejar(base,dest,changes):
 def patch(z,name,program,changes):
     f=out/Path(name).name;f.write_bytes(z.read(name));run(a.java_home/'bin/java','-cp',str(tools)+':'+asm+':'+cp,program,f);changes[name]=f.read_bytes()
 compile([src/'GeometryOptics.java',src/'LensClipShader.java',src/'GeometryMixinPlugin.java',*[f for f in (stable/'geometry').glob('*.java') if f.name not in ('GeometryOptics.java','GeometryMixinPlugin.java')],src.parent/'unified-deep-line/qol/com/artem/dryline/client/GunPivot.java'],classes,cp)
-compile([stable/n for n in ('PatchOptics.java','PatchGrade.java')]+[src/'PatchBounds.java'],tools,asm)
+compile([stable/n for n in ('PatchOptics.java','PatchGrade.java')]+[src/'PatchBounds.java',src/'PatchApertureGeometry.java'],tools,asm)
 changes={str(f.relative_to(classes)):f.read_bytes() for f in classes.rglob('*.class')}
 changes['assets/bodycraft/optics-apertures.properties']=(src/'optics-apertures.properties').read_bytes()
 changes['renaissance.geometry.mixins.json']=json.dumps({'plugin':'net.campstudio.renaissance.optics.GeometryMixinPlugin','required':True,'minVersion':'0.8','package':'net.campstudio.renaissance.optics','compatibilityLevel':'JAVA_21','client':['ProgramLinkMixin','WorldProjectionMixin','VeilProjectionMixin'],'injectors':{'defaultRequire':1}}).encode()
@@ -32,19 +32,25 @@ changes={str(f.relative_to(tc)):f.read_bytes() for f in tc.rglob('*.class')}
 with zipfile.ZipFile(a.tacz_base) as z:
     for n in ('com/tacz/guns/client/event/CameraSetupEvent.class','com/tacz/guns/client/renderer/scope/ScopeLensRenderer.class'):
         patch(z,n,'PatchOptics',changes)
+    for n in ('com/tacz/guns/client/renderer/scope/ScopeLensRenderer$Bounds.class','com/tacz/guns/client/renderer/scope/ScopeLensRenderer$Lens.class'):
+        patch(z,n,'PatchApertureGeometry',changes)
     # Thermal vertices use the same warp with the original world projection/depth.
     name='com/tacz/guns/client/renderer/scope/ScopeLensRenderer.class'
     f=out/'ScopeLensRenderer.class';f.write_bytes(changes[name]);run(a.java_home/'bin/java','-cp',str(tools)+':'+asm,'PatchBounds',f);changes[name]=f.read_bytes()
     # The original ocular shader is retained: tint, stencil, thermal, reticle.
     # It samples the SAME already geometry-warped frame at its original coordinates.
     # There is no screen-space magnification, Sampler3, array texture or second image.
-    # Preserve the original ocular shader and ALL native vignette settings byte-for-byte.
-    # Aperture fitting belongs only in the world fragment discard.
-    # QA-only true-colour probe, no change to normal native shading.
+    # Preserve native colour/vision/vignette formulas and settings. Calibrated modes
+    # supply model-relative sampling bounds; standard reference keeps the native path.
+    # QA-only colour/white probes default off. Use explicit ifs: Veil's GLSL parser
+    # can drop parentheses around nested ternaries in arithmetic expressions.
     name='assets/tacz/shaders/core/scope_lens.fsh';text=z.read(name).decode().replace('\r\n','\n')
-    text=text.replace('uniform sampler2D Sampler2;', 'uniform sampler2D Sampler2;\nuniform int RenDiagnostics;')
-    text=text.replace('fragColor = vec4(color * (1.0 - edge), 1.0);','fragColor = RenDiagnostics != 0 ? vec4(texture(Sampler0, clampUv(sampleUv)).rgb, 1.0) : vec4(color * (1.0 - edge), 1.0);')
+    text=text.replace('uniform sampler2D Sampler2;', 'uniform sampler2D Sampler2;\nuniform int RenDiagnostics;\nuniform int RenLensFit;\nuniform vec2 RenLensCenter;\nuniform vec2 RenLensRadius;')
+    text=text.replace('fragColor = vec4(color * (1.0 - edge), 1.0);','if (RenDiagnostics == 2) fragColor = vec4(1.0);\n    else if (RenDiagnostics != 0) fragColor = vec4(texture(Sampler0, clampUv(sampleUv)).rgb, 1.0);\n    else fragColor = vec4(color * (1.0 - edge), 1.0);')
+    text=text.replace('vec2 relative = uv - LensCenter;', 'vec2 fittedCenter = LensCenter;\n    if (RenLensFit != 0) fittedCenter = RenLensCenter;\n    vec2 relative = uv - fittedCenter;')
+    text=text.replace('float distanceToEdge(vec2 uv) {', 'float distanceToEdge(vec2 uv) {\n    vec2 fittedRadius = LensRadius;\n    if (RenLensFit != 0) fittedRadius = RenLensRadius;')
+    text=text.replace('LensRadius.x * ScreenSize.x, LensRadius.y * ScreenSize.y', 'fittedRadius.x * ScreenSize.x, fittedRadius.y * ScreenSize.y')
     changes[name]=text.encode()
-    name='assets/tacz/shaders/core/scope_lens.json';d=json.loads(z.read(name));d['uniforms'].append({'name':'RenDiagnostics','type':'int','count':1,'values':[0]});changes[name]=json.dumps(d,indent=2).encode()
+    name='assets/tacz/shaders/core/scope_lens.json';d=json.loads(z.read(name));d['uniforms'].extend([{'name':'RenDiagnostics','type':'int','count':1,'values':[0]},{'name':'RenLensFit','type':'int','count':1,'values':[0]},{'name':'RenLensCenter','type':'float','count':2,'values':[0,0]},{'name':'RenLensRadius','type':'float','count':2,'values':[1,1]}]);changes[name]=json.dumps(d,indent=2).encode()
 tacz=out/'tacz-neoforge-1.21.1-1.2.0-hotfix.jar';writejar(a.tacz_base,tacz,changes)
 print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [body,tacz]},indent=2))

@@ -85,7 +85,8 @@ public final class LensClipShader {
     vec2 q=(gl_FragCoord.xy/renFrame.xy*2.0-1.0-renOptic.zw)/renRadius.xy;
     if(any(greaterThan(abs(q),vec2(1.08))))return false;
     q=renShift.z>0.5?(recordedDisplay(gl_FragCoord.xy/renFrame.xy*2.0-1.0)-renCurrent.xy)/renPhysical.zw:mat2(renBasis.xy,renBasis.zw)*q;
-    if(dot(q,q)>renRadius.w*renRadius.w)return false;
+    if((renMaskGrid.z<0.5||renFrame.z<0.5)&&dot(q,q)>renRadius.w*renRadius.w)return false;
+    if(renMaskGrid.z>0.5&&renFrame.z>0.5)q/=max(renRadius.w,0.01);
     if(renFrame.z<0.5)return true;
     vec2 physical=(renPhysical.xy+q*renPhysical.zw+1.0)*0.5*renFrame.xy;
     vec2 pos=physical-renMaskRect.xy;

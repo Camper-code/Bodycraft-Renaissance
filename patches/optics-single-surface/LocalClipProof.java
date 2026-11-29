@@ -87,6 +87,21 @@ public class LocalClipProof {
   }
   String exactResult="{\"checkedPixels\":"+exactChecked+",\"mismatches\":"+exactMismatch+",\"reference\":\"CPU forward-map bisection; radial bodycam + shutter + offset lens\"}\n";
   Files.writeString(out.resolve("nonlinear-mask-result.json"),exactResult);System.out.print(exactResult);if(exactMismatch!=0)throw new AssertionError("nonlinear inverse mismatch");
+  // A rectangular sensor window must retain its corners, not become a circle.
+  for(int y=0;y<64;y++)for(int x=0;x<64;x++)shape[y][x]=x>=6&&x<=57&&y>=15&&y<=48&&!(x>44&&y>40);
+  mask.clear();
+  for(int y=0;y<64;y++)for(int x=0;x<64;x++){int best=Integer.MAX_VALUE,sx=0,sy=0;for(int yy=0;yy<64;yy++)for(int xx=0;xx<64;xx++)if(!shape[yy][xx]){int dd=(xx-x)*(xx-x)+(yy-y)*(yy-y);if(dd<best){best=dd;sx=xx;sy=yy;}}sx++;sy++;mask.put((byte)(sx>>8)).put((byte)sx).put((byte)(sy>>8)).put((byte)sy);}mask.flip();
+  GL13.glActiveTexture(GL13.GL_TEXTURE0+15);GL11.glBindTexture(GL11.GL_TEXTURE_2D,maskTex);GL11.glTexImage2D(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA8,64,64,0,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,mask);GL13.glActiveTexture(GL13.GL_TEXTURE0);
+  GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,new float[]{1,10,0,0,.4f,.4f,3,.90f,512,512,1,0,153.6f,153.6f,204.8f,204.8f,64,64,1,0,0,0,.4f,.4f,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0},GL15.GL_STATIC_DRAW);
+  byte[] rectangular=SingleSurfaceProof.draw(prog,6,out.resolve("rectangular-contour-mask.png"));int rectangularMismatch=0;
+  for(int y=0;y<512;y++)for(int x=0;x<512;x++){
+   double qx=(x+.5-256)/(.4*256)/.90,qy=(y+.5-256)/(.4*256)/.90;
+   int cx=(int)Math.floor((256+qx*.4*256-153.6)/3.2),cy=(int)Math.floor((256+qy*.4*256-153.6)/3.2);
+   boolean in=cx>0&&cy>0&&cx<63&&cy<63&&shape[cy][cx]&&shape[cy-1][cx]&&shape[cy+1][cx]&&shape[cy][cx-1]&&shape[cy][cx+1];
+   int idx=(y*512+x)*4;if(rectangular[idx]!=(in?zoom:normal)[idx])rectangularMismatch++;
+  }
+  String rectangularResult="{\"checkedPixels\":262144,\"mismatches\":"+rectangularMismatch+",\"reference\":\"CPU rectangular/notched contour at0.90 scale, no ellipse cap\"}\n";
+  Files.writeString(out.resolve("rectangular-mask-result.json"),rectangularResult);System.out.print(rectangularResult);if(rectangularMismatch!=0)throw new AssertionError("rectangular contour mismatch");
   GLFW.glfwDestroyWindow(window);GLFW.glfwTerminate();
  }
 }
