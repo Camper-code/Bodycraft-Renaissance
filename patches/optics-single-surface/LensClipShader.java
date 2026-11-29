@@ -20,7 +20,7 @@ public final class LensClipShader {
    vars.add(new String[]{m.group(1)==null?"":m.group(1),type,m.group(3)});
   }
   int planes=4;if(components*10>outputBudget)throw new IllegalStateException("insufficient clip output budget "+components);
-  StringBuilder g=new StringBuilder("#version 150\nlayout(triangles) in;layout(triangle_strip,max_vertices=43) out;\nlayout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;vec4 renBasis;};\nflat out int renScopePiece;int currentPiece=0;float cutSupport;\n");
+  StringBuilder g=new StringBuilder("#version 150\nlayout(triangles) in;layout(triangle_strip,max_vertices=43) out;\nlayout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;vec4 renBasis;vec4 renBody;vec4 renShift;vec4 renCurrent;};\nflat out int renScopePiece;int currentPiece=0;float cutSupport;\n");
   for(var v:vars){vertex=vertex.replaceAll("\\b"+v[2]+"\\b","renIn_"+v[2]);g.append(v[0]+"in "+v[1]+" renIn_"+v[2]+"[];"+v[0]+"out "+v[1]+" "+v[2]+";\n");}
   g.append("struct V {vec4 p;\n");for(var v:vars)g.append(v[1]+" "+v[2]+";\n");g.append("};\nV a[12];V b[12];V c[12];\nV interpolateV(V x,V y,float t){V v;v.p=mix(x.p,y.p,t);\n");
   for(var v:vars){String expr=v[0].contains("flat")||v[1].contains("int")||v[1].startsWith("ivec")?"x."+v[2]:"mix(x."+v[2]+",y."+v[2]+",t)";if(v[0].contains("noperspective"))expr="mix(x."+v[2]+",y."+v[2]+",t*y.p.w/v.p.w)";g.append("v."+v[2]+"="+expr+";\n");}
@@ -62,14 +62,29 @@ public final class LensClipShader {
   if(source.contains("renLensFragmentMain"))return source;
   var m=Pattern.compile("\\bvoid\\s+main\\s*\\(\\s*(?:void\\s*)?\\)").matcher(source);
   if(!m.find())throw new IllegalStateException("no fragment main");
-  return m.replaceFirst("void renLensFragmentMain()")+"""
+  var output=Pattern.compile("(?m)^\\s*out\\s+vec4\\s+(\\w+)\\s*;").matcher(source);
+  String diagnostic=output.find()?"if(renOptic.x>0.5&&renFrame.w>0.5) "+output.group(1)+"=renScopePiece!=0?vec4(1,0,1,1):vec4(0,1,1,1);":"";
+  return (m.replaceFirst("void renLensFragmentMain()")+"""
 
    flat in int renScopePiece;
-   layout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;vec4 renBasis;};
+   layout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;vec4 renBasis;vec4 renBody;vec4 renShift;vec4 renCurrent;};
    uniform sampler2D RenLensContour;
+   vec2 recordedDisplay(vec2 source){
+    float k=clamp(renBody.x,0.0,0.58),aspect=max(.1,renBody.y);
+    vec2 result=source-renShift.xy;
+    for(int shutter=0;shutter<2;shutter++){
+     vec2 v=source-renShift.xy-renBody.zw*result.y;
+     float r=(v.x*v.x*aspect*aspect+v.y*v.y)/(aspect*aspect+1.0);
+     float a=1.0-1.18*k,b=k*r,c=k*.18*r*r,f=1.0/a;
+     for(int j=0;j<5;j++){float f2=f*f;f-=(a*f+b*f2+c*f2*f2-1.0)/(a+2.0*b*f+4.0*c*f2*f);}
+     result=v*f;
+    }
+    return result;
+   }
    bool physicalLens(){
     vec2 q=(gl_FragCoord.xy/renFrame.xy*2.0-1.0-renOptic.zw)/renRadius.xy;
-    q=mat2(renBasis.xy,renBasis.zw)*q;
+    if(any(greaterThan(abs(q),vec2(1.08))))return false;
+    q=renShift.z>0.5?(recordedDisplay(gl_FragCoord.xy/renFrame.xy*2.0-1.0)-renCurrent.xy)/renPhysical.zw:mat2(renBasis.xy,renBasis.zw)*q;
     if(dot(q,q)>renRadius.w*renRadius.w)return false;
     if(renFrame.z<0.5)return true;
     vec2 physical=(renPhysical.xy+q*renPhysical.zw+1.0)*0.5*renFrame.xy;
@@ -87,8 +102,9 @@ public final class LensClipShader {
      if((renScopePiece!=0)!=inLens)discard;
     }
     renLensFragmentMain();
+    REN_DIAGNOSTIC
    }
-   """;
+   """).replace("REN_DIAGNOSTIC",diagnostic);
  }
 
 }

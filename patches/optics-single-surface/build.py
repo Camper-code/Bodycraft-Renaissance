@@ -40,5 +40,11 @@ with zipfile.ZipFile(a.tacz_base) as z:
     # There is no screen-space magnification, Sampler3, array texture or second image.
     # Preserve the original ocular shader and ALL native vignette settings byte-for-byte.
     # Aperture fitting belongs only in the world fragment discard.
+    # QA-only true-colour probe, no change to normal native shading.
+    name='assets/tacz/shaders/core/scope_lens.fsh';text=z.read(name).decode().replace('\r\n','\n')
+    text=text.replace('uniform sampler2D Sampler2;', 'uniform sampler2D Sampler2;\nuniform int RenDiagnostics;')
+    text=text.replace('fragColor = vec4(color * (1.0 - edge), 1.0);','fragColor = RenDiagnostics != 0 ? vec4(texture(Sampler0, clampUv(sampleUv)).rgb, 1.0) : vec4(color * (1.0 - edge), 1.0);')
+    changes[name]=text.encode()
+    name='assets/tacz/shaders/core/scope_lens.json';d=json.loads(z.read(name));d['uniforms'].append({'name':'RenDiagnostics','type':'int','count':1,'values':[0]});changes[name]=json.dumps(d,indent=2).encode()
 tacz=out/'tacz-neoforge-1.21.1-1.2.0-hotfix.jar';writejar(a.tacz_base,tacz,changes)
 print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [body,tacz]},indent=2))

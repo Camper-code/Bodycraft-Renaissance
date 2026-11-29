@@ -34,7 +34,7 @@ public final class GunPivot {
  }
  public static float localFraction(Quaternionf rotation){
   float angle=2f*(float)java.lang.Math.acos(Mth.clamp(java.lang.Math.abs(rotation.w),0f,1f));
-  float start=(float)java.lang.Math.toRadians(3),tail=(float)java.lang.Math.toRadians(1);
+  float start=(float)java.lang.Math.toRadians(4),tail=(float)java.lang.Math.toRadians(4.0/3.0);
   if(angle<=start)return 1f;
   float local=start+tail*(float)-java.lang.Math.expm1(-(angle-start)/tail);
   return Mth.clamp(local/angle,0f,1f);
