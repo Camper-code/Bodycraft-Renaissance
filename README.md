@@ -38,7 +38,9 @@
   <img src="docs/media/shot-glock-church-front.jpg" alt="Glock 17 in front of the Bell Ridge church" width="100%">
 </p>
 
-## Renaissance 1.5.4
+## Renaissance 1.5.5
+
+- Laser projection corrected: emitter/barrel tangent and the bodycam lens share one physical ray, with smooth lens projection rather than a mismatched screen-space chord. Correct world hit and wall occlusion retained.
 
 - Stronger shooting response: native recoil +40%, a small damped camera impulse (gentler ADS), and player-shot dispersion −15%. Enemy accuracy, damage, fire rate and reload/free-aim handling are unchanged.
 
