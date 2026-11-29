@@ -20,7 +20,7 @@ public final class LensClipShader {
    vars.add(new String[]{m.group(1)==null?"":m.group(1),type,m.group(3)});
   }
   int planes=4;if(components*10>outputBudget)throw new IllegalStateException("insufficient clip output budget "+components);
-  StringBuilder g=new StringBuilder("#version 150\nlayout(triangles) in;layout(triangle_strip,max_vertices=43) out;\nlayout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;};\nflat out int renScopePiece;int currentPiece=0;float cutSupport;\n");
+  StringBuilder g=new StringBuilder("#version 150\nlayout(triangles) in;layout(triangle_strip,max_vertices=43) out;\nlayout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;vec4 renBasis;};\nflat out int renScopePiece;int currentPiece=0;float cutSupport;\n");
   for(var v:vars){vertex=vertex.replaceAll("\\b"+v[2]+"\\b","renIn_"+v[2]);g.append(v[0]+"in "+v[1]+" renIn_"+v[2]+"[];"+v[0]+"out "+v[1]+" "+v[2]+";\n");}
   g.append("struct V {vec4 p;\n");for(var v:vars)g.append(v[1]+" "+v[2]+";\n");g.append("};\nV a[12];V b[12];V c[12];\nV interpolateV(V x,V y,float t){V v;v.p=mix(x.p,y.p,t);\n");
   for(var v:vars){String expr=v[0].contains("flat")||v[1].contains("int")||v[1].startsWith("ivec")?"x."+v[2]:"mix(x."+v[2]+",y."+v[2]+",t)";if(v[0].contains("noperspective"))expr="mix(x."+v[2]+",y."+v[2]+",t*y.p.w/v.p.w)";g.append("v."+v[2]+"="+expr+";\n");}
@@ -65,10 +65,11 @@ public final class LensClipShader {
   return m.replaceFirst("void renLensFragmentMain()")+"""
 
    flat in int renScopePiece;
-   layout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;};
+   layout(std140) uniform RenaissanceOptics {vec4 renOptic;vec4 renRadius;vec4 renFrame;vec4 renMaskRect;vec4 renMaskGrid;vec4 renPhysical;vec4 renBasis;};
    uniform sampler2D RenLensContour;
    bool physicalLens(){
     vec2 q=(gl_FragCoord.xy/renFrame.xy*2.0-1.0-renOptic.zw)/renRadius.xy;
+    q=mat2(renBasis.xy,renBasis.zw)*q;
     if(dot(q,q)>renRadius.w*renRadius.w)return false;
     if(renFrame.z<0.5)return true;
     vec2 physical=(renPhysical.xy+q*renPhysical.zw+1.0)*0.5*renFrame.xy;

@@ -25,6 +25,10 @@ public final class GeometryOptics {
     private static int ubo,maskTexture,maskWidth,maskHeight;
     private static float maskX,maskY,maskW,maskH,maskGridW,maskGridH;
     private static boolean failed,live,ready,surfaceValid;
+    private static float apertureScale=.78f;
+    private static String scopeKey="";
+    private static long capturedAt,previousAt;
+    private static float velocityX,velocityY,capturedX,capturedY;
     private static float zoom=1,centerX,centerY,radiusX=.15f,radiusY=.24f;
     public static boolean enabled=true;
     // 0: strict matrix switch; 1: collapse source annulus to lens rim (same vertices).
@@ -35,19 +39,29 @@ public final class GeometryOptics {
     private static final Pattern MAIN=Pattern.compile("\\bvoid\\s+main\\s*\\(\\s*(?:void\\s*)?\\)");
     private static void uniform(float active) {
         float cx=centerX,cy=centerY,rx=radiusX,ry=radiusY;
+        float ax=1,ay=0,bx=0,by=1;
         if(dev.fieldlens.FieldLens.active() && dev.fieldlens.FieldLens.settings().postProcessing){
             double k=dev.fieldlens.FieldLens.profile().distortion*dev.fieldlens.FieldLens.settings().optics;
             double aspect=(double)Minecraft.getInstance().getMainRenderTarget().width/Minecraft.getInstance().getMainRenderTarget().height;
-            var pose=dev.fieldlens.FieldLens.RIG.pose;var shift=dev.fieldlens.LensGeometry.frameShift(pose,dev.fieldlens.FieldLens.settings().optics,aspect);
+            var pose=dev.fieldlens.FieldLens.RIG.pose;
+            var shift=dev.fieldlens.LensGeometry.frameShift(pose,dev.fieldlens.FieldLens.settings().optics,aspect);
+            double sx=Math.max(-4,Math.min(4,pose.roll()))*.00016;
+            double sy=Math.max(-4,Math.min(4,pose.pitch()))*.00012;
             var c=dev.fieldlens.LensGeometry.sample(centerX,centerY,k,aspect);
             var l=dev.fieldlens.LensGeometry.sample(centerX-radiusX,centerY,k,aspect);var r=dev.fieldlens.LensGeometry.sample(centerX+radiusX,centerY,k,aspect);
             var b=dev.fieldlens.LensGeometry.sample(centerX,centerY-radiusY,k,aspect);var t=dev.fieldlens.LensGeometry.sample(centerX,centerY+radiusY,k,aspect);
-            cx=(float)(c.x()+shift.x());cy=(float)(c.y()+shift.y());rx=(float)((r.x()-l.x())*.5);ry=(float)((t.y()-b.y())*.5);
+            cx=(float)(c.x()+shift.x()+sx*centerY);cy=(float)(c.y()+shift.y()+sy*centerY);
+            // Columns: source displacement for one physical normalized radius.
+            double ux=(r.x()-l.x())*.5,uy=(r.y()-l.y())*.5;
+            double vx=(t.x()-b.x())*.5+sx*radiusY,vy=(t.y()-b.y())*.5+sy*radiusY;
+            rx=(float)(Math.abs(ux)+Math.abs(vx));ry=(float)(Math.abs(uy)+Math.abs(vy));
+            double det=ux*vy-uy*vx;
+            if(Math.abs(det)>1e-10){ax=(float)(vy*rx/det);ay=(float)(-uy*rx/det);bx=(float)(-vx*ry/det);by=(float)(ux*ry/det);}
         }
-        if(ubo==0){ubo=GL15.glGenBuffers();GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,96,GL15.GL_DYNAMIC_DRAW);}
+        if(ubo==0){ubo=GL15.glGenBuffers();GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,112,GL15.GL_DYNAMIC_DRAW);}
         GL30.glBindBufferBase(GL31.GL_UNIFORM_BUFFER,BINDING,ubo);
         GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);
-        GL15.glBufferSubData(GL31.GL_UNIFORM_BUFFER,0,new float[]{active,zoom,cx,cy,rx,ry,mode,mode==3?.82f:1.15f,Minecraft.getInstance().getMainRenderTarget().width,Minecraft.getInstance().getMainRenderTarget().height,maskTexture!=0?1:0,0,maskX,maskY,maskW,maskH,maskGridW,maskGridH,0,0,centerX,centerY,radiusX,radiusY});
+        GL15.glBufferSubData(GL31.GL_UNIFORM_BUFFER,0,new float[]{active,zoom,cx,cy,rx,ry,mode,mode==3?apertureScale:1.15f,Minecraft.getInstance().getMainRenderTarget().width,Minecraft.getInstance().getMainRenderTarget().height,maskTexture!=0?1:0,0,maskX,maskY,maskW,maskH,maskGridW,maskGridH,0,0,capturedX,capturedY,radiusX,radiusY,ax,ay,bx,by});
         GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,0);
     }
     public static void beforeLink(Shader shader) {
@@ -77,7 +91,7 @@ public final class GeometryOptics {
             source=matcher.replaceFirst("void renVertexOriginalMain()");
             source+="""
 
-                layout(std140) uniform RenaissanceOptics { vec4 renOptic; vec4 renRadius; vec4 renFrame; vec4 renMaskRect; vec4 renMaskGrid; vec4 renPhysical; };
+                layout(std140) uniform RenaissanceOptics { vec4 renOptic; vec4 renRadius; vec4 renFrame; vec4 renMaskRect; vec4 renMaskGrid; vec4 renPhysical; vec4 renBasis; };
                 void main() {
                     renVertexOriginalMain();
                     if (renOptic.x < 0.5 || gl_Position.w <= 0.0001) return;
@@ -143,7 +157,17 @@ public final class GeometryOptics {
         var mc=Minecraft.getInstance();float partial=mc.getTimer().getGameTimeDeltaPartialTick(false);
         float ads=IClientPlayerGunOperator.fromLocalPlayer(mc.player).getClientAimingProgress(partial);if(ads<.02)return;
         var held=mc.player.getMainHandItem();zoom=net.minecraft.util.Mth.lerp((float)net.minecraft.util.Mth.smoothstep(ads),1,IGun.getIGunOrNull(held).getAimingZoom(held));
-        if(maskWidth!=mc.getMainRenderTarget().width||maskHeight!=mc.getMainRenderTarget().height)maskTexture=0;
+        String key=currentScope();
+        if(!key.equals(scopeKey)){scopeKey=key;surfaceValid=false;maskTexture=0;capturedAt=previousAt=0;velocityX=velocityY=0;}
+        long now=System.nanoTime();
+        if(capturedAt==0||now-capturedAt>250_000_000L)surfaceValid=false;
+        // Predict only one measured frame, bounded to 12% of the model radius.
+        // This is not a second hand/model render; abrupt motion still has capture latency.
+        float dt=capturedAt>previousAt?(float)Math.min(.05,(capturedAt-previousAt)*1e-9):0;
+        centerX=capturedX+Math.max(-radiusX*.12f,Math.min(radiusX*.12f,velocityX*dt));
+        centerY=capturedY+Math.max(-radiusY*.12f,Math.min(radiusY*.12f,velocityY*dt));
+        apertureScale=apertureScale(scopeKey);
+        if(maskWidth!=mc.getMainRenderTarget().width||maskHeight!=mc.getMainRenderTarget().height){maskTexture=0;surfaceValid=false;}
         if(maskTexture!=0){int old=GL11.glGetInteger(GL13.GL_ACTIVE_TEXTURE);GL13.glActiveTexture(GL13.GL_TEXTURE0+15);GL11.glBindTexture(GL11.GL_TEXTURE_2D,maskTexture);GL13.glActiveTexture(old);}
         uniform(enabled&&surfaceValid?1:0);live=true;
     }
@@ -153,10 +177,16 @@ public final class GeometryOptics {
     public static Matrix4f thermalProjection(Matrix4f base){return base;}
     public static boolean thermalDepth(int type,int object,int level){return false;}
     public static float currentMagnification(){return ready?zoom:1;}
-    public static void lens(ShaderInstance shader){
-        shader.safeGetUniform("FitActive").set((ready||live)&&enabled&&surfaceValid?1:0);
-        shader.safeGetUniform("FitCenter").set(centerX*.5f+.5f,centerY*.5f+.5f);
-        shader.safeGetUniform("FitRadius").set(radiusX*.5f,radiusY*.5f);
+    public static void lens(ShaderInstance shader){} // Native ocular shading only.
+    private static String currentScope(){
+        var held=Minecraft.getInstance().player.getMainHandItem();var gun=IGun.getIGunOrNull(held);if(gun==null)return "";
+        var id=gun.getAttachmentId(held,AttachmentType.SCOPE);if(DefaultAssets.isEmptyAttachmentId(id))id=gun.getBuiltInAttachmentId(held,AttachmentType.SCOPE);
+        return id.toString();
+    }
+    private static final Properties apertureProfiles=new Properties();
+    static {try(var in=GeometryOptics.class.getResourceAsStream("/assets/bodycraft/optics-apertures.properties")){if(in!=null)apertureProfiles.load(in);}catch(java.io.IOException ex){throw new ExceptionInInitializerError(ex);}}
+    public static float apertureScale(String id){
+        try{float v=Float.parseFloat(apertureProfiles.getProperty(id,apertureProfiles.getProperty("default","0.78")));return Float.isFinite(v)?Math.max(.5f,Math.min(.95f,v)):.78f;}catch(NumberFormatException ex){return .78f;}
     }
     private static java.lang.reflect.Method[] contourMethods;
     public static void captureContour(Object lookup,int width,int height){
@@ -175,7 +205,12 @@ public final class GeometryOptics {
     public static void captureLens(Object lens){
         try{
             if(lensFields==null){String[] names={"centerU","centerV","radiusU","radiusV"};lensFields=new java.lang.reflect.Field[4];for(int i=0;i<4;i++){lensFields[i]=lens.getClass().getDeclaredField(names[i]);lensFields[i].setAccessible(true);}}
-            centerX=lensFields[0].getFloat(lens)*2-1;centerY=lensFields[1].getFloat(lens)*2-1;
+            float x=lensFields[0].getFloat(lens)*2-1,y=lensFields[1].getFloat(lens)*2-1;
+            long now=System.nanoTime();double dt=(now-capturedAt)*1e-9;
+            velocityX=capturedAt!=0&&dt>.001&&dt<.25?(float)((x-capturedX)/dt):0;
+            velocityY=capturedAt!=0&&dt>.001&&dt<.25?(float)((y-capturedY)/dt):0;
+            previousAt=capturedAt;capturedAt=now;capturedX=x;capturedY=y;
+            centerX=x;centerY=y;
             radiusX=lensFields[2].getFloat(lens)*2;radiusY=lensFields[3].getFloat(lens)*2;
             lastCenterX=centerX;lastCenterY=centerY;lastRadiusX=radiusX;lastRadiusY=radiusY;surfaceValid=true;
         }catch(ReflectiveOperationException e){failed=true;System.err.println("[VERTEX-OPTICS] lens bounds "+e);}

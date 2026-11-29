@@ -6,15 +6,17 @@ One ordinary world submission and one output/depth surface. No full-scene second
 
 `LensClipShader` injects a GS and wraps the existing FS. Far triangles emit once. Near the aperture, retain the normal triangle and clip its magnified version against a four-plane guard box in homogeneous clip space. Maximum10output vertices per input triangle (3normal + up to7zoom). Original varyings are interpolated at clip intersections; flat varyings preserve the provoking value. The GS piece flag drives complementary `discard` predicates: zoom survives only inside the fitted aperture; normal geometry survives only outside. Thus no clear-colour holes or duplicated visible regions. Some extra local raster/fragment work remains; this is not free GPU work.
 
-The FS intersects a conservative0.82-radius ellipse with the preceding frame's EXISTING ScopeLensContour nearest-exterior map (one-cell inset). No new stencil/contour pass or pixel readback. The existing ocular shader adds an opaque RGB vignette0.77..0.82, concealing the narrowed boundary without an alpha overlay or extra draw. This deliberately reduces the clear aperture.
+The FS intersects a model-relative ellipse (default radius factor **0.78**, down from0.82:4.88% smaller) with the existing ScopeLensContour nearest-exterior map (one-cell inset). Each scope uses its own captured physical ocular bounds, never a hardcoded screen centre/radius. `optics-apertures.properties` allows resource-pack overrides per attachment ID; unknown IDs use the default factor. No extra vignette is added: the original ocular fragment shader and its native shading/settings are preserved byte-for-byte.
+
+Lens measurements arrive after world rendering. Bounded one-frame velocity prediction follows the moving aperture; captured contour coordinates are translated with the predicted aperture, not sampled at fixed screen coordinates. Switching attachments or stale/resized data invalidates the previous aperture. This is **not current-frame exact model evaluation**; abrupt motion retains a one-frame information limit.
 
 ### Critical: bodycam coordinates
 
 Bodycam's after-world post-process radially expands the scene BEFORE the physical weapon/ocular is drawn. Ocular AABB/contour coordinates are therefore NOT raw world-buffer coordinates. Clipping directly with them still spills outside the model after bodycam expansion.
 
-Before world rendering, map the captured ocular centre and four cardinal radius points into the bodycam source using the existing `LensGeometry.sample`, plus recorded frame shift. Five scalar CPU mappings/UBO update (begin/end), no CPU geometry traversal. The source ellipse/zoom centre are compressed; `renPhysical` keeps the original ocular coordinates. FS contour lookups use the affine source-ellipse→physical-ellipse mapping. This is a conservative fit approximation, NOT an exact inverse of the full nonlinear bodycam/artifact/shutter mapping. Keep the0.82safety margin and verify actual views if modifying it.
+Before world rendering, map the captured/predicted ocular centre and cardinal radius points into bodycam source coordinates with `LensGeometry.sample`, frame shift and shutter shear. The two full basis columns retain cross-axis terms; the FS inverse basis maps source pixels back to physical lens-relative coordinates. This fixes the previous diagonal-only fit's asymmetric skew, but remains a local affine approximation of radial distortion, not a mathematically exact nonlinear inverse.
 
-UBO96bytes: optics, source radii, frame, contour rect, contour grid, physical bounds. Hardware texture15 carries the contour. Bind with raw GL and restore active unit: Minecraft1.21.1 GlStateManager has only12cached slots and crashes if asked to bind slot15 through that wrapper. Shader relink integration handles vanilla and Veil. QA-only draw-time source diagnostics are gated by `renaissance.qa`.
+UBO112bytes: optics, source radii, frame, contour rect, contour grid, captured physical bounds, inverse basis. Hardware texture15 carries the contour. Bind with raw GL and restore active unit (Minecraft's cache has12slots). No new render target/pass or pixel upscale. Existing vanilla/Veil relink hooks retained.
 
 ## Verification / scope
 
@@ -35,3 +37,7 @@ NOT verified: ownerM1frame timing/performance, every scope configuration, all ex
 - First mode3:8/7-plane polygon partition,43/38output vertices. SparseGPU proof passed; polygon corners could spill beyond housing. Superseded by current fragment clip.
 - Rejected buildSurface measurement: that disk is intentionally oversized and rendered through stencil; it is not the physical aperture. Do not reuse its projected radius.
 - Rejected direct screen-space cap: ignores bodycam's after-world expansion. Diagnostic screenshots/logs retained under fitted-fragment; they are not accepted final evidence.
+
+## Owner41729 revision
+
+GPU proof adds a deliberately off-centre (0.19,-0.11), sheared aperture at0.78, checked against independent normal/10x images. Earlier circle/irregular/compressed-source tests remain. Runtime uses three scope models, attachment swaps and sinusoidal yaw/pitch with direction reversals. See workspace `research/bodycraft-renaissance-20261129/single-surface/tracked-aperture/REPORT.md` for actual results and remaining limits. No public release or owner installation is implied.
