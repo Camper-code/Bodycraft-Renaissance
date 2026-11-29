@@ -30,3 +30,14 @@ Acceptance: Deep Line has no player-facing operation selector; each sector indep
 ## next (delivery)
 - Commit/push code, publish own r2 release and manifest, verify remote hashes.
 - Back up actual M1 instance; install through existing launcher if supported; verify installed artifact and saved-game preservation.
+
+## Delivery complete
+- Source commit4d649a5 pushed to main. Own release v1.4.1-renaissance.2 is public/latest, not draft/prerelease. GitHub pack digest matches 25f1dc033deb25a36bce530e06fa16b901e24f091def2763e46ad9ae8281be16.
+- Actual M1 fetched public latest manifest and package and verified size/SHA locally.
+- Full pre-change backup: ~/Library/Application Support/BODYCRAFT/backups/pre-renaissance2-20261129/instance, plus saved-world hashes.
+- Native --install did not perform a headless install (it opened its GUI); stopped that process and used narrow verified replacement instead. This is NOT a claim that CLI installation succeeded.
+- Installed from the verified release ZIP: only mods/bodycraft-neoforge-1.21.1-1.4.1.jar and mods-lock.json; updated dry-line-install.json version and mods.sha256, preserving the profile ID. No config/asset/world replacement.
+- M1 installed jar SHA matches actual runtime-tested jar: 0fb9e0b78fd88fa747cdc603de77156f16e01c2a1bc0d438627bab547d76ea02. Installed version1.4.1-renaissance.2.
+- All59 saved-world files unchanged. A full before/after instance comparison confirms exactly the three intended files differ, no unrelated existing file altered.
+- Existing M1 launcher --check-updates exited0 after install; reopened original app. Game runtime proof is from isolated M4 QA, not a claimed M1 gameplay session.
+- Isolated QA game stopped. No outstanding required work. Earlier next/block sections are superseded by this completion.
