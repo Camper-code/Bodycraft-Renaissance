@@ -18,7 +18,7 @@ def writejar(base,dest,changes):
             info=zipfile.ZipInfo(n,(2026,11,29,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;o.writestr(info,changes[n] if n in changes else z.read(n))
 def patch(z,name,program,changes):
     f=out/Path(name).name;f.write_bytes(z.read(name));run(a.java_home/'bin/java','-cp',str(tools)+':'+asm+':'+cp,program,f);changes[name]=f.read_bytes()
-compile([src/'GeometryOptics.java',src/'LensClipShader.java',*[f for f in (stable/'geometry').glob('*.java') if f.name!='GeometryOptics.java'],src.parent/'unified-deep-line/qol/com/artem/dryline/client/GunPivot.java'],classes,cp)
+compile([src/'GeometryOptics.java',src/'LensClipShader.java',src/'GeometryMixinPlugin.java',*[f for f in (stable/'geometry').glob('*.java') if f.name not in ('GeometryOptics.java','GeometryMixinPlugin.java')],src.parent/'unified-deep-line/qol/com/artem/dryline/client/GunPivot.java'],classes,cp)
 compile([stable/n for n in ('PatchOptics.java','PatchGrade.java')]+[src/'PatchBounds.java'],tools,asm)
 changes={str(f.relative_to(classes)):f.read_bytes() for f in classes.rglob('*.class')}
 changes['renaissance.geometry.mixins.json']=json.dumps({'plugin':'net.campstudio.renaissance.optics.GeometryMixinPlugin','required':True,'minVersion':'0.8','package':'net.campstudio.renaissance.optics','compatibilityLevel':'JAVA_21','client':['ProgramLinkMixin','WorldProjectionMixin','VeilProjectionMixin'],'injectors':{'defaultRequire':1}}).encode()
@@ -37,5 +37,12 @@ with zipfile.ZipFile(a.tacz_base) as z:
     # The original ocular shader is retained: tint, stencil, thermal, reticle.
     # It samples the SAME already geometry-warped frame at its original coordinates.
     # There is no screen-space magnification, Sampler3, array texture or second image.
+    # Opaque edge vignette conceals the deliberately narrowed fragment boundary.
+    name='assets/tacz/shaders/core/scope_lens.fsh';text=z.read(name).decode().replace('\r\n','\n')
+    text=text.replace('uniform sampler2D Sampler2;', 'uniform sampler2D Sampler2;\nuniform int FitActive;\nuniform vec2 FitCenter;\nuniform vec2 FitRadius;')
+    old='fragColor = vec4(color * (1.0 - edge), 1.0);';assert text.count(old)==1
+    text=text.replace(old, 'float fit = FitActive != 0 ? 1.0 - smoothstep(0.77, 0.82, length((uv - FitCenter) / max(FitRadius, vec2(0.00001)))) : 1.0;\n    fragColor = vec4(color * (1.0 - edge) * fit, 1.0);')
+    changes[name]=text.encode()
+    name='assets/tacz/shaders/core/scope_lens.json';desc=json.loads(z.read(name));desc['uniforms'] += [{'name':'FitActive','type':'int','count':1,'values':[0]}, {'name':'FitCenter','type':'float','count':2,'values':[0.5,0.5]}, {'name':'FitRadius','type':'float','count':2,'values':[0.1,0.1]}];changes[name]=json.dumps(desc,indent=2).encode()
 tacz=out/'tacz-neoforge-1.21.1-1.2.0-hotfix.jar';writejar(a.tacz_base,tacz,changes)
 print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [body,tacz]},indent=2))

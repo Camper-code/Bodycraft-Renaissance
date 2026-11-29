@@ -1,38 +1,37 @@
-# Single-surface optics — experimental Minecraft implementation / local clipping
+# Single-surface optics — experiment, not a published release
 
-Owner41693 explicitly asks to proceed assuming sufficient triangles. This implements that experiment, not a claim that arbitrary Minecraft meshes meet the assumption. Kept separate from shipped optics151.
+## Current mode3: geometric zoom + complementary fragment clipping
 
-## Pipeline
+One ordinary world submission and one output/depth surface. No full-scene second layer, magnified scene texture, new zoom framebuffer, pixel upscale or supersampling. Minecraft and its existing bodycam/ocular/thermal effects remain multipass; this does not claim that the whole game renders in one draw.
 
-- Replace only world vertex shaders: retain original vertex work/varyings, then select a narrower clip-space projection around the ocular centre for vertices landing inside the lens.
-- Same input mesh/vertex count. No geometry shader, geometry duplication, array texture, second render target, magnified scene texture, second world submission, extra zoom post-process or supersampling.
-- Uses the ordinary render target/depth. Existing ocular tint/stencil/reticle/thermal effects remain, with original 1:1 scene sampling. Those pre-existing effects still have their own operations; “single pass” here refers to the added zoom/world projection, not eliminating Minecraft's full multipass pipeline.
-- `mode=0`: literal conditional matrix selection. `mode=1`: optional source annulus collapse to lens rim with unchanged mesh. This may reduce overlapping normal/magnified geometry; it does not repair undersampling of vertices.
-- UBO enabled only during the world submission, disabled before viewmodel/UI. The viewmodel does not zoom or deform. Compatible with both original linking and Veil relinking, via the stable integration hooks.
-- Failed shader compilation/link disables experimental projection; original shaders are restored on link failure.
+`LensClipShader` injects a GS and wraps the existing FS. Far triangles emit once. Near the aperture, retain the normal triangle and clip its magnified version against a four-plane guard box in homogeneous clip space. Maximum10output vertices per input triangle (3normal + up to7zoom). Original varyings are interpolated at clip intersections; flat varyings preserve the provoking value. The GS piece flag drives complementary `discard` predicates: zoom survives only inside the fitted aperture; normal geometry survives only outside. Thus no clear-colour holes or duplicated visible regions. Some extra local raster/fragment work remains; this is not free GPU work.
 
-## Known limitations / not a finished replacement
+The FS intersects a conservative0.82-radius ellipse with the preceding frame's EXISTING ScopeLensContour nearest-exterior map (one-cell inset). No new stencil/contour pass or pixel readback. The existing ocular shader adds an opaque RGB vignette0.77..0.82, concealing the narrowed boundary without an alpha overlay or extra draw. This deliberately reduces the clear aperture.
 
-The sparse wall counterexample remains valid. Vertices cannot infer a lens intersection occurring entirely inside a triangle. A dense-mesh assumption is an experiment, not a solution for missing topology. Strict selection can overlap/fold polygons at the boundary. Rim mode collapses a source annulus; finite triangles still span it.
+### Critical: bodycam coordinates
 
-Ocular screen bounds become available after world rendering. Prototype uses preceding frame bounds, including radius/centre; moving ADS has one-frame boundary latency. Lighting reconstruction continues to use the original inverse projection; this experiment does not claim correct non-linear light reconstruction. Existing frustum culling is unchanged. Do not claim universal thermal/depth correctness or M1 performance from local M4 tests.
+Bodycam's after-world post-process radially expands the scene BEFORE the physical weapon/ocular is drawn. Ocular AABB/contour coordinates are therefore NOT raw world-buffer coordinates. Clipping directly with them still spills outside the model after bodycam expansion.
+
+Before world rendering, map the captured ocular centre and four cardinal radius points into the bodycam source using the existing `LensGeometry.sample`, plus recorded frame shift. Five scalar CPU mappings/UBO update (begin/end), no CPU geometry traversal. The source ellipse/zoom centre are compressed; `renPhysical` keeps the original ocular coordinates. FS contour lookups use the affine source-ellipse→physical-ellipse mapping. This is a conservative fit approximation, NOT an exact inverse of the full nonlinear bodycam/artifact/shutter mapping. Keep the0.82safety margin and verify actual views if modifying it.
+
+UBO96bytes: optics, source radii, frame, contour rect, contour grid, physical bounds. Hardware texture15 carries the contour. Bind with raw GL and restore active unit: Minecraft1.21.1 GlStateManager has only12cached slots and crashes if asked to bind slot15 through that wrapper. Shader relink integration handles vanilla and Veil. QA-only draw-time source diagnostics are gated by `renaissance.qa`.
+
+## Verification / scope
+
+Actual AppleM4 GPU sparse-wall proof (`LocalClipProof`): candidate1draw / ordinary2D target /2input triangles. Analytic cap260544checked pixels; irregular notched physical contour262144; compressed source/physical-coordinate mask262144. Each independently compared with normal/10x reference images, zero mismatches/holes. Reference renders are test-only, not the candidate pipeline.
+
+Minecraft isolated runtime: baselines plus2.5xACOG,10xstandard and4xthermal, and three moving10x captures. Reviewed6zoomed views: no magnified spill outside the physical model in those views. Runtime checks117successful shader link events, one GS on checked solid shader, non-layered main attachment, one AFTER_LEVEL event/frame. Evidence: workspace research/bodycraft-renaissance-20261129/single-surface/fitted-fragment/REPORT.md.
+
+NOT verified: ownerM1frame timing/performance, every scope configuration, all extreme motion/near-plane cases, nonlinear inverse-lighting reconstruction. Bounds/contour have one-frame latency. Ordinary frustum culling is unchanged. No release/feed/owner installation modified.
 
 ## Build
 
-Use `build.py` with the same dependency arguments as `../optics151/build.py`, but pass an empty output directory. Requires unmodified 1.5.0 body and original TaCZ base. Produces **1.5.2-vertex-experiment**, not a normal release/update feed. Test addon is separate and never included in the two runtime jars.
+`build.py` accepts the same dependency flags as ../optics151/build.py, using unmodified1.5.0body + originalTaCZ inputs (hash checked). Outputs1.5.2-vertex-experiment; not a release recipe. QA addon is separate and never included in either runtime jar. Use an isolated copied world; never replace an owner's running game for testing.
 
-`conditional.vsh` / `SingleSurfaceProof.java` / `probe.py` preserve the original independent GPU counterexample. Minecraft implementation is `GeometryOptics.java`; bounds hook is `PatchBounds.java`. Runtime QA evidence is kept under workspace `research/bodycraft-renaissance-20261129/single-surface/minecraft`.
+## Historical experiments
 
-## Owner41699: housing guard band and local clipping
-
-`-Drenaissance.optics.vertexMode=2`: expanded-domain vertex-only transition. The true optical core uses the magnified projection, a source annulus is compressed into the opaque housing band, and outer scene vertices stay fixed. No GS or extra topology. Still limited by existing tessellation.
-
-`-Drenaissance.optics.vertexMode=3`: optional local polygon partition in `LensClipShader.java`. Uses a geometry stage, **one output surface**, the original world submission and ordinary depth target. Far-out triangles pass through unchanged; wholly magnified-core triangles emit once with the scope projection. Boundary triangles are split/interpolated in homogeneous clip space. Ordinary pieces are clipped OUTSIDE an eight-plane convex lens boundary; magnified pieces are clipped INSIDE that same boundary. No overlapping background/zoom image regions and no whole-scene two-layer emission as in151. The source annulus obscured by the scope is omitted. New vertices are generated only for clipped boundary pieces. A conservative 43-output-vertex budget is checked against the actual driver's component limit before linking.
-
-The octagon circumscribes the visible ocular ellipse with plane support1.02x the captured lens radii (corners reach about1.104x). This deliberately places the projection seam beneath the opaque scope housing. It is NOT an exact circular boundary; a sufficiently wide opaque bezel is required. Thin/irregular housings may reveal seam corners; geometry is not automatically measured against every housing silhouette.
-
-Hardware clipping alone does not run the VS again for newly generated boundary vertices and cannot assign two different projections to the two resulting pieces. The geometry stage explicitly constructs those pieces before rasterization. Existing texture/fog/colour varyings are interpolated at the intersections; flat varyings retain the source triangle's provoking-vertex value.
-
-Independent actual GPU proof: `LocalClipProof.java` renders a deliberately sparse2-triangle checkerboard wall, with10x optics. One candidate draw, one ordinary2D target,8clipplanes;250428interior/non-border pixels match the appropriate direct normal/10x reference,0mismatches and0uncovered pixels on AppleM4. Reference draws are isolated validation, not additional candidate-frame passes. This validates the sparse-wall clipping construction, not complete Minecraft visual acceptance or performance.
-
-Actual driver output budgeting: use (5*planes+3) emitted vertices conservatively. On M4, cruor stain uses7planes/38vertices to fit25components within1024; other tested programs use8planes/43vertices. Housing must hide the slightly different polygon boundary of those materials.
+- Modes0/1: literal per-vertex projection / optional source-annulus collapse. Same mesh, no GS. Sparse2-triangle wall counterexample: all vertices outside lens → no zoom. Real Minecraft10x also exposes sparse-mesh tears. `SingleSurfaceProof`, `conditional.vsh`, `probe.py` preserve proof.
+- Mode2: optional expanded-domain transition, still topology-limited and not visually accepted.
+- First mode3:8/7-plane polygon partition,43/38output vertices. SparseGPU proof passed; polygon corners could spill beyond housing. Superseded by current fragment clip.
+- Rejected buildSurface measurement: that disk is intentionally oversized and rendered through stencil; it is not the physical aperture. Do not reuse its projected radius.
+- Rejected direct screen-space cap: ignores bodycam's after-world expansion. Diagnostic screenshots/logs retained under fitted-fragment; they are not accepted final evidence.

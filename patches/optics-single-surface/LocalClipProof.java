@@ -8,23 +8,52 @@ public class LocalClipProof {
   String vs="#version 150\nin vec3 Position;\nout vec2 worldUv;\nvoid main(){gl_Position=vec4(Position,1);worldUv=Position.xy;}";
   String fs="#version 150\nin vec2 worldUv;out vec4 fragColor;void main(){float a=step(0.5,fract((worldUv.x+1.0)*30.0));float b=step(0.5,fract((worldUv.y+1.0)*30.0));fragColor=vec4(vec3(abs(a-b)),1.0);}";
   var sources=LensClipShader.make(vs);Files.writeString(out.resolve("clipper.geom"),sources.geometry());
-  int prog=GL20.glCreateProgram();GL20.glAttachShader(prog,SingleSurfaceProof.shader(GL20.GL_VERTEX_SHADER,sources.vertex()));GL20.glAttachShader(prog,SingleSurfaceProof.shader(GL32.GL_GEOMETRY_SHADER,sources.geometry()));GL20.glAttachShader(prog,SingleSurfaceProof.shader(GL20.GL_FRAGMENT_SHADER,fs));GL20.glBindAttribLocation(prog,0,"Position");GL20.glLinkProgram(prog);if(GL20.glGetProgrami(prog,GL20.GL_LINK_STATUS)==0)throw new AssertionError(GL20.glGetProgramInfoLog(prog));
-  int block=GL31.glGetUniformBlockIndex(prog,"RenaissanceOptics");if(block==-1)throw new AssertionError("noUBO");GL31.glUniformBlockBinding(prog,block,15);int ubo=GL15.glGenBuffers();GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,new float[]{1,10,0,0,.4f,.4f,3,1.02f},GL15.GL_STATIC_DRAW);GL30.glBindBufferBase(GL31.GL_UNIFORM_BUFFER,15,ubo);
+  int prog=GL20.glCreateProgram();GL20.glAttachShader(prog,SingleSurfaceProof.shader(GL20.GL_VERTEX_SHADER,sources.vertex()));GL20.glAttachShader(prog,SingleSurfaceProof.shader(GL32.GL_GEOMETRY_SHADER,sources.geometry()));GL20.glAttachShader(prog,SingleSurfaceProof.shader(GL20.GL_FRAGMENT_SHADER,LensClipShader.fragment(fs)));GL20.glBindAttribLocation(prog,0,"Position");GL20.glLinkProgram(prog);if(GL20.glGetProgrami(prog,GL20.GL_LINK_STATUS)==0)throw new AssertionError(GL20.glGetProgramInfoLog(prog));
+  int block=GL31.glGetUniformBlockIndex(prog,"RenaissanceOptics");if(block==-1)throw new AssertionError("noUBO");GL31.glUniformBlockBinding(prog,block,15);int ubo=GL15.glGenBuffers();GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,new float[]{1,10,0,0,.4f,.4f,3,.82f,512,512,0,0,0,0,0,0,0,0,0,0,0,0,.4f,.4f},GL15.GL_STATIC_DRAW);GL30.glBindBufferBase(GL31.GL_UNIFORM_BUFFER,15,ubo);
   int vao=GL30.glGenVertexArrays();GL30.glBindVertexArray(vao);int vbo=GL15.glGenBuffers();GL15.glBindBuffer(GL15.GL_ARRAY_BUFFER,vbo);GL15.glBufferData(GL15.GL_ARRAY_BUFFER,new float[]{-1,-1,0,1,-1,0,1,1,0,-1,-1,0,1,1,0,-1,1,0},GL15.GL_STATIC_DRAW);GL20.glEnableVertexAttribArray(0);GL20.glVertexAttribPointer(0,3,GL11.GL_FLOAT,false,12,0);
   int tex=GL11.glGenTextures();GL11.glBindTexture(GL11.GL_TEXTURE_2D,tex);GL11.glTexImage2D(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA8,512,512,0,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,(ByteBuffer)null);int fbo=GL30.glGenFramebuffers();GL30.glBindFramebuffer(GL30.GL_FRAMEBUFFER,fbo);GL30.glFramebufferTexture2D(GL30.GL_FRAMEBUFFER,GL30.GL_COLOR_ATTACHMENT0,GL11.GL_TEXTURE_2D,tex,0);GL11.glViewport(0,0,512,512);
+  GL20.glUseProgram(prog);GL20.glUniform1i(GL20.glGetUniformLocation(prog,"RenLensContour"),15);
+  GL13.glActiveTexture(GL13.GL_TEXTURE0+15);int maskTex=GL11.glGenTextures();GL11.glBindTexture(GL11.GL_TEXTURE_2D,maskTex);GL11.glTexImage2D(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA8,1,1,0,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,BufferUtils.createByteBuffer(4));GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MIN_FILTER,GL11.GL_NEAREST);GL13.glActiveTexture(GL13.GL_TEXTURE0);
   byte[] actual=SingleSurfaceProof.draw(prog,6,out.resolve("single-surface-clipped.png"));
   byte[] normal=SingleSurfaceProof.draw(SingleSurfaceProof.program(vs),6,out.resolve("normal.png"));
   byte[] zoom=SingleSurfaceProof.draw(SingleSurfaceProof.program(vs.replace("vec4(Position,1)","vec4(Position.xy*10.0,Position.z,1.0)")),6,out.resolve("zoom-reference.png"));
   int checked=0,mismatch=0,holes=0;
   for(int y=0;y<512;y++)for(int x=0;x<512;x++){
    double dx=(2*(x+.5)/512-1)/.4,dy=(2*(y+.5)/512-1)/.4;boolean inside=true,border=false;
-   for(int j=0;j<8;j++){double v=1.02-dx*Math.cos(j*Math.PI/4)-dy*Math.sin(j*Math.PI/4);inside&=v>=0;border|=Math.abs(v)<.015;}
+   double radial=Math.sqrt(dx*dx+dy*dy);inside=radial<=.82;border=Math.abs(radial-.82)<.015;
    int k=(y*512+x)*4;if(actual[k]==(byte)255&&actual[k+1]==0&&actual[k+2]==(byte)255)holes++;
    if(border)continue;checked++;byte[] reference=inside?zoom:normal;if(actual[k]!=reference[k])mismatch++;
   }
   if(GL11.glGetError()!=0)throw new AssertionError("GL error");
-  String result="{\"gpu\":\""+GL11.glGetString(GL11.GL_RENDERER)+"\",\"candidateDraws\":1,\"targets\":1,\"inputTriangles\":2,\"clipPlanes\":8,\"zoom\":10,\"checkedPixels\":"+checked+",\"mismatches\":"+mismatch+",\"uncoveredPixels\":"+holes+"}\n";
+  String result="{\"gpu\":\""+GL11.glGetString(GL11.GL_RENDERER)+"\",\"candidateDraws\":1,\"targets\":1,\"inputTriangles\":2,\"clipPlanes\":4,\"zoom\":10,\"checkedPixels\":"+checked+",\"mismatches\":"+mismatch+",\"uncoveredPixels\":"+holes+"}\n";
   System.out.print(result);Files.writeString(out.resolve("result.json"),result);
-  if(mismatch!=0||holes!=0)throw new AssertionError("localclip reference mismatch");GLFW.glfwDestroyWindow(window);GLFW.glfwTerminate();
+  if(mismatch!=0||holes!=0)throw new AssertionError("localclip reference mismatch");
+  // Reuse the same construction with a non-circular physical opening encoded
+  // like the existing contour nearest-exterior texture. Notch + inset tests
+  // both the enlarged and complementary ordinary fragment predicates.
+  boolean[][] shape=new boolean[64][64];for(int y=0;y<64;y++)for(int x=0;x<64;x++){double dx=x-31.5,dy=y-31.5;shape[y][x]=dx*dx+dy*dy<31*31&&!(x>42&&y>28);}
+  ByteBuffer mask=BufferUtils.createByteBuffer(64*64*4);
+  for(int y=0;y<64;y++)for(int x=0;x<64;x++){int best=Integer.MAX_VALUE,sx=0,sy=0;for(int yy=0;yy<64;yy++)for(int xx=0;xx<64;xx++)if(!shape[yy][xx]){int dd=(xx-x)*(xx-x)+(yy-y)*(yy-y);if(dd<best){best=dd;sx=xx;sy=yy;}}sx++;sy++;mask.put((byte)(sx>>8)).put((byte)sx).put((byte)(sy>>8)).put((byte)sy);}mask.flip();
+  GL13.glActiveTexture(GL13.GL_TEXTURE0+15);GL11.glBindTexture(GL11.GL_TEXTURE_2D,maskTex);GL11.glTexImage2D(GL11.GL_TEXTURE_2D,0,GL11.GL_RGBA8,64,64,0,GL11.GL_RGBA,GL11.GL_UNSIGNED_BYTE,mask);GL11.glTexParameteri(GL11.GL_TEXTURE_2D,GL11.GL_TEXTURE_MAG_FILTER,GL11.GL_NEAREST);GL13.glActiveTexture(GL13.GL_TEXTURE0);
+  GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,new float[]{1,10,0,0,.4f,.4f,3,.82f,512,512,1,0,153.6f,153.6f,204.8f,204.8f,64,64,0,0,0,0,.4f,.4f},GL15.GL_STATIC_DRAW);
+  byte[] physical=SingleSurfaceProof.draw(prog,6,out.resolve("physical-notched-mask.png"));int physMismatch=0,physHoles=0;
+  for(int y=0;y<512;y++)for(int x=0;x<512;x++){int cx=(int)Math.floor((x+.5-153.6)/3.2),cy=(int)Math.floor((y+.5-153.6)/3.2);boolean in=cx>0&&cy>0&&cx<63&&cy<63&&shape[cy][cx]&&shape[cy-1][cx]&&shape[cy+1][cx]&&shape[cy][cx-1]&&shape[cy][cx+1];in &= (x+.5-256)*(x+.5-256)+(y+.5-256)*(y+.5-256)<=Math.pow(.82*.4*256,2);int k=(y*512+x)*4;if(physical[k]!=(in?zoom:normal)[k])physMismatch++;if(physical[k]==(byte)255&&physical[k+1]==0&&physical[k+2]==(byte)255)physHoles++;}
+  String maskResult="{\"checkedPixels\":262144,\"mismatches\":"+physMismatch+",\"uncoveredPixels\":"+physHoles+",\"mask\":\"notched physical contour texture\"}\n";
+  Files.writeString(out.resolve("physical-mask-result.json"),maskResult);System.out.print(maskResult);
+  if(physMismatch!=0||physHoles!=0||GL11.glGetError()!=0)throw new AssertionError("physical mask reference mismatch");
+  // Distinct source/physical coordinates exercise the bodycam preimage mapping.
+  GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,new float[]{1,10,0,0,.25f,.30f,3,.82f,512,512,1,0,153.6f,153.6f,204.8f,204.8f,64,64,0,0,0,0,.4f,.4f},GL15.GL_STATIC_DRAW);
+  byte[] compressed=SingleSurfaceProof.draw(prog,6,out.resolve("compressed-source-mask.png"));int compressedMismatch=0,compressedHoles=0;
+  for(int y=0;y<512;y++)for(int x=0;x<512;x++){
+   double qx=(x+.5-256)/(.25*256),qy=(y+.5-256)/(.30*256);
+   int cx=(int)Math.floor((256+qx*.4*256-153.6)/3.2),cy=(int)Math.floor((256+qy*.4*256-153.6)/3.2);
+   boolean in=cx>0&&cy>0&&cx<63&&cy<63&&shape[cy][cx]&&shape[cy-1][cx]&&shape[cy+1][cx]&&shape[cy][cx-1]&&shape[cy][cx+1]&&qx*qx+qy*qy<=.82*.82;
+   int k=(y*512+x)*4;if(compressed[k]!=(in?zoom:normal)[k])compressedMismatch++;
+   if(compressed[k]==(byte)255&&compressed[k+1]==0&&compressed[k+2]==(byte)255)compressedHoles++;
+  }
+  String compressedResult="{\"checkedPixels\":262144,\"mismatches\":"+compressedMismatch+",\"uncoveredPixels\":"+compressedHoles+",\"mask\":\"compressed source / physical contour coordinates\"}\n";
+  Files.writeString(out.resolve("compressed-mask-result.json"),compressedResult);System.out.print(compressedResult);
+  if(compressedMismatch!=0||compressedHoles!=0||GL11.glGetError()!=0)throw new AssertionError("compressed mask reference mismatch");
+  GLFW.glfwDestroyWindow(window);GLFW.glfwTerminate();
  }
 }
