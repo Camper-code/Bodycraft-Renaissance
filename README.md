@@ -38,10 +38,10 @@
   <img src="docs/media/shot-glock-church-front.jpg" alt="Glock 17 in front of the Bell Ridge church" width="100%">
 </p>
 
-## Renaissance 1.4.8
+## Renaissance 1.5
 
 - Vanilla block illumination with near-only brightness boost and fast subtle shimmer; camera exposure unchanged.
-- Ally/enemy frames limited to the flashlight reach (19 blocks). Soft ADS camera follow with a small deadzone and original torso pivot; hip zone +50% from 1.4.7, weapon-centered hip pivot and slightly lower hold. Reload free look preserved.
+- Ally/enemy frames limited to the flashlight reach (19 blocks). Soft ADS camera follow with twice the 1.4.8 aiming deadzone and original torso pivot; hip zone unchanged, weapon-centered hip pivot, lower/right/farther hold for a clearer frame and less stock obstruction. Reload free look preserved.
 - Fixed QoL/Close overlap and logo/separator spacing.
 - Host-controlled hitmarker, red enemy frames, transparent heading-up contour minimap, unvisited-room outlines and exit arrow.
 - White outlined crates, turquoise doors, neutral stairs. Font-independent loading subtitle.
