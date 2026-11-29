@@ -318,10 +318,13 @@ public final class Patch implements Opcodes {
 
     static void qol(Path root) throws Exception {
         String base="com/artem/dryline/client/",helper=base+"QolClient";
-        for(String file:List.of("OperationsScreen","DeepLineMap","TeammateFrames","MenuTheme","LineClient","TabletScreen","BodyMotion")) {
+        for(String file:List.of("OperationsScreen","DeepLineMap","TeammateFrames","MenuTheme","LineClient","TabletScreen","BodyMotion","WeaponMuzzle")) {
             Path p=root.resolve(base+file+".class");ClassNode c=new ClassNode();new ClassReader(Files.readAllBytes(p)).accept(c,0);
             List<MethodNode> added=new ArrayList<>();
             for(MethodNode m:c.methods) {
+                if(file.equals("WeaponMuzzle")&&m.name.equals("capture")){
+                    InsnList code=new InsnList();for(int n=0;n<4;n++)code.add(new VarInsnNode(ALOAD,n));code.add(new MethodInsnNode(INVOKESTATIC,base+"GunPivot","capture","(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/tacz/guns/client/model/BedrockGunModel;)V",false));m.instructions.insert(code);
+                }
                 if(file.equals("TabletScreen")&&m.name.equals("brand"))m.instructions.insert(new IincInsnNode(2,-4));
                 if(file.equals("DeepLineMap")&&m.name.equals("rooms")) {
                     InsnList code=new InsnList();for(int n=0;n<3;n++)code.add(new VarInsnNode(ALOAD,n));code.add(new VarInsnNode(ILOAD,3));
@@ -335,11 +338,21 @@ public final class Patch implements Opcodes {
                 for(AbstractInsnNode i:m.instructions.toArray()) {
                     if(file.equals("TeammateFrames")&&m.name.equals("inView")&&i instanceof LdcInsnNode ldc&&Double.valueOf(96.0).equals(ldc.cst))m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,helper,"indicatorReach","()D",false));
                     if(file.equals("BodyMotion")&&m.name.equals("followWeapon")&&i instanceof LdcInsnNode ldc&&ldc.cst instanceof Float f){
-                        if(f==.65f)ldc.cst=7.0f; // shared hip/ADS horizontal deadzone ~8 degrees
-                        if(f==.45f||f==.08f)ldc.cst=4.5f; // shared hip/ADS vertical deadzone ~5 degrees
-                        if(f==.1f&&i.getPrevious() instanceof LdcInsnNode prev&&prev.cst instanceof Float pf&&(pf==.65f||pf==7f))ldc.cst=7f;
+                        if(f==.65f)ldc.cst=3.5f; // smaller hip deadzone ~4 degrees
+                        if(f==.45f)ldc.cst=2.25f;
+                        if(f==.08f)ldc.cst=1.125f; // ADS deadzone half hip size
+                        if(f==.1f&&i.getPrevious() instanceof LdcInsnNode prev&&prev.cst instanceof Float pf&&(pf==.65f||pf==3.5f))ldc.cst=1.75f;
                         if(f==6.5f)ldc.cst=17f; // ADS safety cap must exceed the deadzone
                         if(f==4f)ldc.cst=10f;
+                    }
+                    if(file.equals("BodyMotion")&&m.name.equals("applyWeaponInertia")&&i instanceof MethodInsnNode invoke&&invoke.name.equals("rotateAround")){
+                        m.instructions.insertBefore(i,new VarInsnNode(ALOAD,0));m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,base+"GunPivot","rotate","(Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Quaternionf;FFFLnet/minecraft/client/player/LocalPlayer;)V",false));
+                    }
+                    if(file.equals("BodyMotion")&&m.name.equals("followWeapon")&&i instanceof MethodInsnNode invoke&&invoke.owner.equals("org/joml/Quaternionf")&&invoke.name.equals("mul")){
+                        InsnList code=new InsnList();code.add(new InsnNode(DUP));code.add(new VarInsnNode(FLOAD,10));code.add(new VarInsnNode(ILOAD,14));code.add(new MethodInsnNode(INVOKESTATIC,base+"AdsAlignment","align","(Lorg/joml/Quaternionf;FZ)V",false));m.instructions.insert(i,code);
+                    }
+                    if(file.equals("BodyMotion")&&m.name.equals("weaponDirection")&&i instanceof MethodInsnNode invoke&&invoke.name.equals("directionFromRotation")){
+                        InsnList code=new InsnList();code.add(new VarInsnNode(ALOAD,0));code.add(new VarInsnNode(FLOAD,1));code.add(new FieldInsnNode(GETSTATIC,base+"BodyMotion","cameraPitch","F"));code.add(new FieldInsnNode(GETSTATIC,base+"BodyMotion","cameraYaw","F"));m.instructions.insertBefore(i,code);m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,base+"AdsAlignment","direction","(FFLnet/minecraft/world/entity/LivingEntity;FFF)Lnet/minecraft/world/phys/Vec3;",false));
                     }
                     if(file.equals("OperationsScreen")&&m.name.equals("arrangeSettings")&&i.getOpcode()==RETURN){
                         InsnList code=new InsnList();code.add(new VarInsnNode(ALOAD,0));code.add(new MethodInsnNode(INVOKESTATIC,helper,"settings","(Ljava/lang/Object;)V",false));m.instructions.insertBefore(i,code);

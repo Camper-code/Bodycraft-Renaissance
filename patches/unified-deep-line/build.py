@@ -42,7 +42,7 @@ def main():
             for name in z.namelist():
                 if name.startswith('com/artem/dryline/client/') and name.endswith('.class'):
                     file=pathlib.Path(name).name
-                    if any(file==v+'.class' or file.startswith(v+'$') for v in ('ChangelogFeed', 'TabletScreen', 'TabletDevice', 'TabletHands', 'TabletHousing', 'LineScreen', 'MenuTheme', 'Logo', 'OperationsScreen', 'LineClient', 'DeepLineClient', 'DeepLineMap', 'ChangelogPanel', 'ChangelogNotes', 'MatchRecords', 'BodyMotion', 'RangeHelp', 'PlateHud', 'DressingClient', 'TeammateFrames', 'TabletNotices', 'TabletGlass', 'ButtonThemeMixin', 'ScreenThemeMixin', 'SplashThemeMixin', 'WorldLoadingThemeMixin', 'PauseScreenMixin', 'ConnectScreenMixin')):
+                    if any(file==v+'.class' or file.startswith(v+'$') for v in ('ChangelogFeed', 'TabletScreen', 'TabletDevice', 'TabletHands', 'TabletHousing', 'LineScreen', 'MenuTheme', 'Logo', 'OperationsScreen', 'LineClient', 'DeepLineClient', 'DeepLineMap', 'ChangelogPanel', 'ChangelogNotes', 'MatchRecords', 'BodyMotion', 'WeaponMuzzle', 'RangeHelp', 'PlateHud', 'DressingClient', 'TeammateFrames', 'TabletNotices', 'TabletGlass', 'ButtonThemeMixin', 'ScreenThemeMixin', 'SplashThemeMixin', 'WorldLoadingThemeMixin', 'PauseScreenMixin', 'ConnectScreenMixin')):
                         dest=stage/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(name))
     run(java, '-cp', str(classes)+os.pathsep+cp, 'Patch', stage, 'green' if a.green_tablet else 'original')
     changes = {str(f.relative_to(stage)): f.read_bytes() for f in stage.rglob('*.class')}
