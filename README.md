@@ -5,7 +5,7 @@
 <h2 align="center">RENAISSANCE</h2>
 
 <p align="center">
-  A custom BODYCRAFT edition: six independent procedural Deep Line sectors and a green tactical tablet.<br>
+  A standalone BODYCRAFT Renaissance edition: six procedural Deep Line sector types, green tactical UI and host-controlled Quality of Life.<br>
   <a href="https://github.com/Camper-code/Bodycraft-Renaissance/releases/latest">Renaissance updates &amp; changelog</a><br>
   <sub>Based on BODYCRAFT by MrStiv2 / Artem. Original project and credits are retained below.</sub>
 </p>
@@ -14,6 +14,8 @@
   <b>A bodycam shooter built in Minecraft.</b><br>
   Every round is seen through a body camera: lens, grain, shaking hands and reloads that go wrong under fire.
 </p>
+
+<p align="center"><b>The buttons below are the original upstream launchers, not the separate Renaissance launcher.</b></p>
 
 <p align="center">
   <a href="https://github.com/MrStiv2/BODYCRAFT/releases/download/launcher/BODYCRAFT-Launcher-Windows.exe"><img src="docs/media/download-windows.png" alt="Download BODYCRAFT Launcher for Windows" width="400"></a>
@@ -35,6 +37,13 @@
 <p align="center">
   <img src="docs/media/shot-glock-church-front.jpg" alt="Glock 17 in front of the Bell Ridge church" width="100%">
 </p>
+
+## Renaissance 1.4.4
+
+- Host-controlled hitmarker, red enemy frames, transparent heading-up contour minimap, unvisited-room outlines and exit arrow.
+- White outlined crates, turquoise doors, neutral stairs. Font-independent loading subtitle.
+- Separate green launcher, Minecraft profile and game directory: original BODYCRAFT remains independent.
+- [Changes and verification](docs/qol-144/LEDGER.md) · [Renaissance updates](https://github.com/Camper-code/Bodycraft-Renaissance/releases/latest).
 
 ## What is BODYCRAFT
 

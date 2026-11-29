@@ -17,7 +17,8 @@ def main():
     p.add_argument('--out', type=pathlib.Path, required=True)
     p.add_argument('--work', type=pathlib.Path, default=pathlib.Path('/tmp/bodycraft-unified-build'))
     p.add_argument('--green-tablet', action='store_true')
-    p.add_argument('--version', default='1.4.3')
+    p.add_argument('--version', default='1.4.4')
+    p.add_argument('--game-classpath', type=pathlib.Path, required=True, help='Mapped NeoForge 21.1.267 runtime classpath text file')
     a = p.parse_args()
     if sha(a.baseline) != BASE_SHA: raise SystemExit('Wrong baseline jar; refusing to patch')
     java_home = pathlib.Path(os.environ.get('JAVA_HOME', '/opt/homebrew/opt/openjdk'))
@@ -31,6 +32,7 @@ def main():
         if sha(path) != expected: raise SystemExit(f'Invalid build dependency: {name}')
     cp = os.pathsep.join(str(cache/f'{name}.jar') for name in TOOLS)
     run(javac, '--release', '21', '-cp', cp, '-d', classes, *sorted((ROOT/'src').rglob('*.java')))
+    run(javac, '--release', '21', '-proc:none', '-cp', a.game_classpath.read_text().strip(), '-d', classes, *sorted((ROOT/'qol').rglob('*.java')))
     with zipfile.ZipFile(a.baseline) as z:
         for name in ('com/artem/dryline/DeepLine.class', 'com/artem/dryline/Match.class', 'com/artem/dryline/DeepOperation.class', 'com/artem/dryline/client/OperationsScreen.class'):
             path = stage/name
@@ -44,7 +46,8 @@ def main():
                         dest=stage/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(z.read(name))
     run(java, '-cp', str(classes)+os.pathsep+cp, 'Patch', stage, 'green' if a.green_tablet else 'original')
     changes = {str(f.relative_to(stage)): f.read_bytes() for f in stage.rglob('*.class')}
-    for f in (classes/'net').rglob('*.class'):
+    for f in classes.rglob('*.class'):
+        if not str(f.relative_to(classes)).startswith(('net/', 'com/')): continue
         if f.name=='GreenTheme.class' and not a.green_tablet: continue
         changes[str(f.relative_to(classes))] = f.read_bytes()
     with zipfile.ZipFile(a.baseline) as z:
@@ -61,7 +64,7 @@ def main():
                         for offset in range(3): d[f'dry_line.deep_line.style.{base+offset}'] = title
                     changes[name] = (json.dumps(d, ensure_ascii=False, indent=2)+'\n').encode()
         meta = z.read('META-INF/neoforge.mods.toml').decode()
-        changes['META-INF/neoforge.mods.toml'] = meta.replace('version="1.4.1"', f'version="{a.version}"').encode()
+        changes['META-INF/neoforge.mods.toml'] = (meta.replace('version="1.4.1"', f'version="{a.version}"') + f'\n[[mods]]\nmodId="renaissance_qol"\nversion="{a.version}"\ndisplayName="Renaissance Quality of Life"\n').encode()
         if a.green_tablet:
             for name in ('assets/dry_line/shaders/core/tablet_surface.fsh','assets/dry_line/shaders/program/tablet.fsh'):
                 changes[name]=z.read(name).replace(b'vec3(0.75, 0.45, 0.51)',b'vec3(0.45, 0.75, 0.54)')

@@ -138,7 +138,7 @@ public final class Patch implements Opcodes {
         }
         if (initialized != 1 || codes != 1 || themed != 1 || variants < 8 || hidden != 1 || operationKeys != 1 || operationClicks != 1)
             throw new IllegalStateException("Patch count mismatch: " + List.of(initialized, codes, themed, variants, hidden, operationKeys, operationClicks));
-        if(green) green(root);
+        if(green) { green(root); mapMarkers(root); qol(root); }
         System.out.println("Patch verified: " + variants + " geometry-stage sites; six-sector schedule; unified names; operation control removed");
     }
 
@@ -268,22 +268,9 @@ public final class Patch implements Opcodes {
                 while(previous!=null&&previous.getOpcode()<0)previous=previous.getPrevious();
                 if(file.equals("Logo.class")&&m.name.equals("draw")&&i.getOpcode()==RETURN&&previous instanceof MethodInsnNode last&&last.name.equals("popPose")) {
                     InsnList subtitle=new InsnList();
-                    String tablet="com/artem/dryline/client/TabletScreen";
                     subtitle.add(new VarInsnNode(ALOAD,0));
-                    subtitle.add(new LdcInsnNode("RENAISSANCE"));
-                    subtitle.add(new MethodInsnNode(INVOKESTATIC,tablet,"styled","(Ljava/lang/String;)Lnet/minecraft/network/chat/Component;",false));
-                    subtitle.add(new VarInsnNode(FLOAD,1));subtitle.add(new VarInsnNode(FLOAD,3));
-                    subtitle.add(new LdcInsnNode(0.29f));subtitle.add(new InsnNode(FMUL));subtitle.add(new InsnNode(FADD));
-                    subtitle.add(new MethodInsnNode(INVOKESTATIC,"java/lang/Math","round","(F)I",false));
-                    subtitle.add(new VarInsnNode(FLOAD,2));subtitle.add(new VarInsnNode(FLOAD,3));
-                    subtitle.add(new LdcInsnNode(1f/6.9659863f+0.018f));subtitle.add(new InsnNode(FMUL));subtitle.add(new InsnNode(FADD));
-                    subtitle.add(new MethodInsnNode(INVOKESTATIC,"java/lang/Math","round","(F)I",false));
-                    subtitle.add(new VarInsnNode(FLOAD,3));subtitle.add(new LdcInsnNode(1f/160f));subtitle.add(new InsnNode(FMUL));
-                    subtitle.add(new VarInsnNode(FLOAD,4));subtitle.add(new LdcInsnNode(255f));subtitle.add(new InsnNode(FMUL));
-                    subtitle.add(new MethodInsnNode(INVOKESTATIC,"java/lang/Math","round","(F)I",false));
-                    subtitle.add(new IntInsnNode(BIPUSH,24));subtitle.add(new InsnNode(ISHL));
-                    subtitle.add(new LdcInsnNode(0x72d993));subtitle.add(new InsnNode(IOR));
-                    subtitle.add(new MethodInsnNode(INVOKESTATIC,tablet,"drawAt","(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/network/chat/Component;IIFI)V",false));
+                    for(int n=1;n<=4;n++)subtitle.add(new VarInsnNode(FLOAD,n));
+                    subtitle.add(new MethodInsnNode(INVOKESTATIC,"com/artem/dryline/client/QolClient","subtitle","(Lnet/minecraft/client/gui/GuiGraphics;FFFF)V",false));
                     m.instructions.insertBefore(i,subtitle);
                     subtitles++;
                 }
@@ -304,4 +291,63 @@ public final class Patch implements Opcodes {
         if(replacements<30||logos!=1||subtitles!=1)throw new IllegalStateException("Green palette patch shape mismatch "+replacements+"/"+logos+"/"+subtitles);
         System.out.println("Green tablet palette: "+replacements+" colour constants; logo ink and screen light updated");
     }
+    static void mapMarkers(Path root) throws Exception {
+        String base="com/artem/dryline/client/DeepLineMap";
+        int hooks=0, legends=0;
+        for(String name:List.of(base,base+"$Sector")) {
+            Path p=root.resolve(name+".class");
+            ClassNode c=new ClassNode();new ClassReader(Files.readAllBytes(p)).accept(c,0);
+            for(MethodNode m:c.methods)for(AbstractInsnNode i:m.instructions.toArray()) {
+                if(name.equals(base)&&m.name.equals("<clinit>")&&i instanceof LdcInsnNode v&&Integer.valueOf(-3550610).equals(v.cst)) {v.cst=0xffffffff;legends++;}
+                if(name.endsWith("$Sector")&&m.name.equals("paint")&&i instanceof MethodInsnNode call&&call.owner.equals(base)&&call.name.equals("abgr")) {
+                    // Existing ARGB is on stack; locals come from pinned upstream paint().
+                    InsnList code=new InsnList();
+                    code.add(new VarInsnNode(ALOAD,3)); // byte[] cells
+                    code.add(new VarInsnNode(ALOAD,0));
+                    code.add(new FieldInsnNode(GETFIELD,name,"width","I"));
+                    code.add(new VarInsnNode(ILOAD,5)); // x
+                    code.add(new VarInsnNode(ILOAD,4)); // z
+                    code.add(new MethodInsnNode(INVOKESTATIC,"net/campstudio/renaissance/MapMarkers","color","(I[BIII)I",false));
+                    m.instructions.insertBefore(i,code);hooks++;
+                }
+            }
+            ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(w);Files.write(p,w.toByteArray());
+        }
+        if(hooks!=1||legends!=1)throw new IllegalStateException("Map marker shape mismatch "+hooks+"/"+legends);
+    }
+
+    static void qol(Path root) throws Exception {
+        String base="com/artem/dryline/client/",helper=base+"QolClient";
+        for(String file:List.of("OperationsScreen","DeepLineMap","TeammateFrames","MenuTheme","LineClient")) {
+            Path p=root.resolve(base+file+".class");ClassNode c=new ClassNode();new ClassReader(Files.readAllBytes(p)).accept(c,0);
+            List<MethodNode> added=new ArrayList<>();
+            for(MethodNode m:c.methods) {
+                if(file.equals("DeepLineMap")&&m.name.equals("rooms")) {
+                    InsnList code=new InsnList();for(int n=0;n<3;n++)code.add(new VarInsnNode(ALOAD,n));code.add(new VarInsnNode(ILOAD,3));
+                    code.add(new MethodInsnNode(INVOKESTATIC,helper,"rooms","(Lnet/minecraft/client/gui/GuiGraphics;Ljava/lang/Object;Ljava/lang/Object;I)V",false));code.add(new InsnNode(RETURN));straight(m,code);
+                }
+                if(file.equals("DeepLineMap")&&m.name.equals("needle")) {
+                    MethodNode wrapper=new MethodNode(ASM9,m.access,"needle",m.desc,null,null);m.name="needleOriginal";
+                    InsnList code=new InsnList();code.add(new VarInsnNode(ALOAD,0));code.add(new VarInsnNode(FLOAD,1));code.add(new VarInsnNode(FLOAD,2));code.add(new VarInsnNode(ALOAD,3));code.add(new VarInsnNode(DLOAD,4));code.add(new VarInsnNode(DLOAD,6));code.add(new VarInsnNode(FLOAD,8));
+                    code.add(new MethodInsnNode(INVOKESTATIC,helper,"needle","(Ljava/lang/Object;FFLjava/lang/Object;DDF)V",false));code.add(new InsnNode(RETURN));straight(wrapper,code);added.add(wrapper);
+                }
+                for(AbstractInsnNode i:m.instructions.toArray()) {
+                    if(file.equals("OperationsScreen")&&m.name.equals("arrangeSettings")&&i.getOpcode()==RETURN){
+                        InsnList code=new InsnList();code.add(new VarInsnNode(ALOAD,0));code.add(new MethodInsnNode(INVOKESTATIC,helper,"settings","(Ljava/lang/Object;)V",false));m.instructions.insertBefore(i,code);
+                    }
+                    if(file.equals("LineClient")&&m.name.equals("drawCombatSignals")&&i instanceof VarInsnNode v&&v.getOpcode()==ISTORE&&v.var==5){
+                        m.instructions.insertBefore(i,new MethodInsnNode(INVOKESTATIC,helper,"droneBottom","(I)I",false));
+                    }
+                    if(file.equals("MenuTheme")&&m.name.equals("bootMark")&&(i.getOpcode()==ICONST_1||i.getOpcode()==ICONST_3))m.instructions.set(i,new IntInsnNode(BIPUSH,i.getOpcode()==ICONST_1?11:13));
+                    if(file.equals("TeammateFrames")&&List.of("begin","capture","useRecordedLens","render","clear").contains(m.name)&&i.getOpcode()==RETURN){
+                        InsnList code=new InsnList();int local=0;
+                        for(Type arg:Type.getArgumentTypes(m.desc)){code.add(new VarInsnNode(arg.getOpcode(ILOAD),local));local+=arg.getSize();}
+                        code.add(new MethodInsnNode(INVOKESTATIC,base+"EnemyFrames",m.name,m.desc,false));m.instructions.insertBefore(i,code);
+                    }
+                }
+            }
+            c.methods.addAll(added);ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(w);Files.write(p,w.toByteArray());
+        }
+    }
+
 }

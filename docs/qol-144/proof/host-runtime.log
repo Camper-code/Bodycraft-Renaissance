@@ -1,0 +1,430 @@
+[32m[13:02:44.273] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--username, RenaissanceQA, --version, neoforge-21.1.267, --gameDir, /tmp/bodycraft-runtime/game, --assetsDir, /tmp/bodycraft-runtime/assets, --assetIndex, 17, --uuid, 8f2727aa5c193f19bc09a4550f04c687, --accessToken, ❄❄❄❄❄❄❄❄, --clientId, , --xuid, , --userType, legacy, --versionType, release, --fml.neoForgeVersion, 21.1.267, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, --launchTarget, forgeclient, --quickPlaySingleplayer, Dry Line Arena, --width, 1280, --height, 800] 
+[m[32m[13:02:44.275] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Microsoft OpenJDK 64-Bit Server VM 21.0.7+6-LTS 
+[m[32m[13:02:44.276] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.7 by Microsoft; OS Mac OS X arch aarch64 version 27.2 
+[m[32m[13:02:44.408] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled 
+[m[32m[13:02:44.444] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/tmp/bodycraft-runtime/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%23170!/ Service=ModLauncher Env=CLIENT 
+[m[32m[13:02:44.613] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "client-1.21.1-20240808.144430-srg.jar" [locator: production client provider +net.neoforged:neoforge:21.1.267:client] 
+[m[32m[13:02:44.625] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.267-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[/tmp/bodycraft-runtime/libraries/net/neoforged/neoforge/21.1.267/neoforge-21.1.267-universal.jar]], reader: mod manifest] 
+[m[32m[13:02:44.629] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "architectury-13.0.12-neoforge.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.631] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "bodycam-neoforge-1.21.1-1.0.0.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.633] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "bodycraft-neoforge-1.21.1-1.4.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.635] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "CameraOverhaul-v2.1.2-neoforge+mc[1.21-1.21.1].jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.638] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "CGM-Unofficial-1.4.21+NeoForge+1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.641] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cruor-neoforge-1.21.1-0.1.5-beta.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.642] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "curios-neoforge-9.5.1+1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.646] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ferritecore-7.0.3-neoforge.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.648] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "firstperson-neoforge-2.7.3-mc1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.649] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "framework-neoforge-1.21.1-0.13.11.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.651] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.653] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "Immersive-weathering-V1.0.4-neoforge-beta.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.655] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "immersive_ballistic-neoforge-1.4-ALPHA-8+1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.656] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinforforge-5.11.0-all.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.657] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "lithium-neoforge-0.15.4+mc1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.658] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "moonlight-1.21-2.29.33-neoforge.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.660] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "notenoughanimations-neoforge-1.12.7-mc1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.661] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "player-animation-lib-forge-2.0.4+1.21.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.663] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "PresenceFootsteps-1.21.1-1.12.0-beta.1-1.21NeoForge.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.665] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ragdollified-neoforge-1.21.1-1.2.2.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.666] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ragdollifiedamp-neoforge-1.21.1-0.1.1-BETA.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.667] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "realistic-pain-neoforge-1.21.1-2.0.0-neo.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.668] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "renaissance-qa.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.669] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "sound-physics-remastered-neoforge-1.21.1-1.5.2.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.673] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.674] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tactical_breaching-tacz-sbw-neoforge-1.21.1-1.0.7.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.677] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tacz-neoforge-1.21.1-1.2.0-hotfix.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.680] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tacz-tweaks-3.0.0-alpha.11-1.21.1-neoforge.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.681] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tacz_fpm_compat-1.0.0.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.683] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "tacz_lean_crawl-1.0.3.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.684] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "taczlights-1.0.1.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.686] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "veil-neoforge-1.21.1-4.5.2.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.687] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[32m[13:02:44.688] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "zarith-neoforge-1.21.1-0.2.0-hotfix.jar" [locator: {mods folder locator at /tmp/bodycraft-runtime/game/mods}, reader: mod manifest] 
+[m[33m[13:02:45.194] [main/WARN] [selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: curios. Using Mod File: /tmp/bodycraft-runtime/game/mods/curios-neoforge-9.5.1+1.21.1.jar 
+[m[32m[13:02:45.194] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 39 dependencies adding them to mods collection 
+[m[32m[13:02:45.194] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.267-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.194] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "luaj-core-3.0.8-figura.jar" [parent: tacz-neoforge-1.21.1-1.2.0-hotfix.jar, locator: jarinjar] 
+[m[32m[13:02:45.194] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "glsl-processor-0.2.3.jar" [parent: veil-neoforge-1.21.1-4.5.2.jar, locator: jarinjar] 
+[m[32m[13:02:45.194] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "geckolib-neoforge-1.21.1-4.7.5.jar" [parent: superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "ponder-neoforge-1.0.87+mc1.21.1.jar" [parent: superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.267.jar" [parent: neoforge-21.1.267-universal.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "mae-1.1.4.jar" [parent: simplebedrockmodel-2.5.1.1-neoforge-mc1.21.1.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "thedarkcolour.kfflang-5.11.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "bcel-6.6.1.jar" [parent: tacz-neoforge-1.21.1-1.2.0-hotfix.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "imageio-metadata-3.12.0.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "luaj-jse-3.0.8-figura.jar" [parent: tacz-neoforge-1.21.1-1.2.0-hotfix.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "thedarkcolour.kfflib-5.11.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "TRender-1.0.17-1.21.1-neoforge-SNAPSHOT.jar" [parent: firstperson-neoforge-2.7.3-mc1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "thedarkcolour.kffmod-5.11.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "gson-0.2.1.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-2.3.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-reflect-2.3.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "flywheel-neoforge-1.21.1-1.0.6.jar" [parent: superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "simplebedrockmodel-2.6.3-neoforge-mc1.21.1.jar" [parent: tacz-neoforge-1.21.1-1.2.0-hotfix.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "commons-math3-3.6.1.jar" [parent: tacz-neoforge-1.21.1-1.2.0-hotfix.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-core-jvm-1.10.2.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinsquared-neoforge-0.3.7-beta.1.jar" [parent: tacz-tweaks-3.0.0-alpha.11-1.21.1-neoforge.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "MixinSquared-0.3.7-beta.1.jar" [parent: mixinsquared-neoforge-0.3.7-beta.1.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "json-0.2.1.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-coroutines-jdk8-1.10.2.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "common-io-3.12.0.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "TRansition-1.0.28-1.21.1-neoforge-SNAPSHOT.jar" [parent: notenoughanimations-neoforge-1.12.7-mc1.21.1.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "rhino-1.8.1-SNAPSHOT.jar" [parent: superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk7-2.3.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlin-stdlib-jdk8-2.3.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.195] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "molang-compiler-3.1.1.19.jar" [parent: veil-neoforge-1.21.1-4.5.2.jar, locator: jarinjar] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "imageio-webp-3.12.0.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-core-jvm-1.9.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "Reflect-1.6.2.jar" [parent: ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar, locator: jarinjar] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "cloth-config-neoforge-15.0.140-neoforge.jar" [parent: superbwarfare-0.8.9.2-hotfix-mc1.21.1-e0c2b27f.jar, locator: jarinjar, reader: mod manifest] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "common-image-3.12.0.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "kotlinx-serialization-json-jvm-1.9.0.jar" [parent: kotlinforforge-5.11.0-all.jar, locator: jarinjar] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "common-lang-3.12.0.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.196] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "imageio-core-3.12.0.jar" [parent: yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar, locator: jarinjar] 
+[m[32m[13:02:45.197] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Architectury 13.0.12 (architectury)
+		Bodycam 1.0.0 (bodycam_experimental)
+		CameraOverhaul 2.1.2-neoforge+mc.1.21-1.21.1 (cameraoverhaul)
+		Cloth Config v15 API 15.0.140 (cloth_config)
+		Cruor 0.1.5-beta (cruor)
+		Curios API 9.5.1+1.21.1 (curios)
+		Ferrite Core 7.0.3 (ferritecore)
+		FirstPerson 2.7.3 (firstperson)
+		Flywheel 1.0.6 (flywheel)
+		Framework 0.13.11 (framework)
+		GeckoLib 4 4.7.5 (geckolib)
+		ImmediatelyFast 1.6.15+1.21.1 (immediatelyfast)
+		Immersive Ballistic 1.4-ALPHA-8 (immersive_ballistic)
+		Immersive Weathering 1.0.4 (immersive_weathering)
+		Kotlin For Forge 5.11.0 (kotlinforforge)
+		Lithium 0.15.4+mc1.21.1 (lithium)
+		Minecraft 1.21.1 (minecraft)
+		Moonlight Lib 1.21-2.29.33 (moonlight)
+		MrCrayfish's Gun Mod 1.4.21+NeoForge+1.21.1 (cgm)
+		NeoForge 21.1.267 (neoforge)
+		NotEnoughAnimations 1.12.7 (notenoughanimations)
+		Player Animator 2.0.4+1.21.1 (playeranimator)
+		Pocket FPV 0.2.0 (pocket_fpv)
+		Ponder 1.0.87+mc1.21.1 (ponder)
+		Presence Footsteps (NeoForge) 1.21.1-1.12.0-beta.1 (presencefootsteps)
+		Ragdollified 1.2.2 (ragdollified)
+		Ragdollified Amputation 0.1.1-BETA (ragdollifiedamp)
+		Realistic Pain (NeoForge Port) 2.0.0-neo.1 (realisticpain)
+		Renaissance isolated QA 1 (renaissance_qa)
+		SimpleBedrockModel 2.6.3-neoforge-mc1.21.1 (simplebedrockmodel)
+		Sound Physics Remastered 1.21.1-1.5.2 (sound_physics_remastered)
+		Superb Warfare 0.8.9.2 (superbwarfare)
+		TaCZ - First-person Model compatibility 1.0.0 (tacz_fpm_compat)
+		TaCZ Lights 1.0.1 (taczlights)
+		TaCZ Tactical Breaching 1.0.7 (tacz_tactical_breaching)
+		TaCZ Tweaks 3.0.0-alpha.11+1.21.1-neoforge (tacztweaks)
+		TACZ: Lean & Crawl 1.0.3 (tacz_lean_crawl)
+		Timeless & Classics Guns: Zero 1.2.0-hotfix (tacz)
+		TRansition 1.0.28 (transition)
+		TRender 1.0.17 (trender)
+		Veil 4.5.2 (veil)
+		YetAnotherConfigLib 3.8.2+1.21.1-neoforge (yet_another_config_lib_v3)
+		Zarith 0.2.0-hotfix (zarith) 
+[m[32m[13:02:45.687] [main/INFO] [mixin/]: Compatibility level set to JAVA_17 
+[m[32m[13:02:45.695] [main/INFO] [mixin/]: Compatibility level set to JAVA_21 
+[m[32m[13:02:45.781] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, neoforge-21.1.267, --gameDir, /tmp/bodycraft-runtime/game, --assetsDir, /tmp/bodycraft-runtime/assets, --uuid, 8f2727aa5c193f19bc09a4550f04c687, --username, RenaissanceQA, --assetIndex, 17, --accessToken, ❄❄❄❄❄❄❄❄, --clientId, , --xuid, , --userType, legacy, --versionType, release, --quickPlaySingleplayer, Dry Line Arena, --width, 1280, --height, 800] 
+[m[33m[13:02:45.811] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[13:02:45.838] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.suffocation' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.suffocation=false'. 
+[m[32m[13:02:45.838] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_support' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_support=false'. 
+[m[32m[13:02:45.838] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching.block_touching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_touching=false'. 
+[m[32m[13:02:45.838] [main/INFO] [LithiumConfig/]: Option 'mixin.experimental.entity.block_caching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching=false'. 
+[m[32m[13:02:45.838] [main/INFO] [Lithium/]: Loaded configuration file for Lithium: 148 options available, 0 override(s) found 
+[m[33m[13:02:45.840] [main/WARN] [mixin/]: Reference map 'tacz.refmap.json' for tacz.compat.acceleratedrendering.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.843] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.844] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.852] [main/WARN] [mixin/]: Reference map 'ponder.refmap.json' for ponder-common.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.853] [main/WARN] [mixin/]: Reference map 'simplebedrockmodel.refmap.json' for simplebedrockmodel.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[13:02:45.873] [main/INFO] [TaczLights/]: Applying Veil depth and stencil fixes 
+[m[33m[13:02:45.902] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.904] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.905] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.906] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.907] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.909] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.910] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.911] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.912] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.912] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.912] [main/WARN] [mixin/]: Reference map 'yet_another_config_lib_v3.refmap.json' for yacl.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.914] [main/WARN] [mixin/]: Reference map 'tacztweaks.refmap.json' for tacztweaks.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.915] [main/WARN] [mixin/]: Reference map 'tacztweaks-neoforge.refmap.json' for tacztweaks-neoforge.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.917] [main/WARN] [mixin/]: Reference map 'mixins.superbwarfare.refmap.json' for mixins.superbwarfare.json could not be read. If this is a development environment you can ignore this message 
+[m[33m[13:02:45.920] [main/WARN] [mixin/]: Reference map 'sound_physics_remastered.refmap.json' for sound_physics_remastered.mixins.json could not be read. If this is a development environment you can ignore this message 
+[m[32m[13:02:46.562] [main/INFO] [mixin.TaczTacticalBreachingMixinPlugin/]: Superb Warfare mixin com.victoriomods.taczballisticbreaching.mixin.SuperbWarfareRayHitMixin enabled=true 
+[m[32m[13:02:46.563] [main/INFO] [mixin.TaczTacticalBreachingMixinPlugin/]: Superb Warfare mixin com.victoriomods.taczballisticbreaching.mixin.SuperbWarfareProjectileMixin enabled=true 
+[m[32m[13:02:46.563] [main/INFO] [mixin.TaczTacticalBreachingMixinPlugin/]: Superb Warfare mixin com.victoriomods.taczballisticbreaching.mixin.SuperbWarfareMagazineMixin enabled=true 
+[m[33m[13:02:46.686] [main/WARN] [mixin/]: Error loading class: net/irisshaders/iris/pipeline/PipelineManager (java.lang.ClassNotFoundException: net.irisshaders.iris.pipeline.PipelineManager) 
+[m[33m[13:02:46.686] [main/WARN] [mixin/]: @Mixin target net.irisshaders.iris.pipeline.PipelineManager was not found veil.neoforge.mixins.json:client.perspective.iris.PipelineManagerMixin from mod veil 
+[m[33m[13:02:46.787] [main/WARN] [mixin/]: Error loading class: gg/essential/cosmetics/EssentialModelRenderer (java.lang.ClassNotFoundException: gg.essential.cosmetics.EssentialModelRenderer) 
+[m[33m[13:02:46.787] [main/WARN] [mixin/]: @Mixin target gg.essential.cosmetics.EssentialModelRenderer was not found tacz_fpm_compat.mixins.json:EssentialModelRendererMixin from mod tacz_fpm_compat 
+[m[33m[13:02:46.889] [main/WARN] [mixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$Internal (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiStatus$Internal) 
+[mWARN StatusConsoleListener Advanced terminal features are not available in this environment
+[13:02:46] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:02:48] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 229 Datafixer optimizations took 208 milliseconds
+[13:02:51] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/bodycraft-runtime/libraries/net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-srg.jar%23217!/assets/.mcassetsroot' uses unexpected schema
+[13:02:51] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/tmp/bodycraft-runtime/libraries/net/minecraft/client/1.21.1-20240808.144430/client-1.21.1-20240808.144430-srg.jar%23217!/data/.mcassetsroot' uses unexpected schema
+[13:02:51] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:02:51] [Render thread/INFO] [minecraft/Minecraft]: Setting user: RenaissanceQA
+[13:02:51] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.3+5
+[13:02:51] [Render thread/INFO] [ImmediatelyFast/]: Initializing ImmediatelyFast 1.6.15+1.21.1 on Apple M4 (Apple) with OpenGL 4.1 Metal - 91.7
+[13:02:51] [Render thread/WARN] [ImmediatelyFast/]: Apple GPU detected. Disabling fast buffer upload.
+[TRender] Initializing Client...
+[13:02:52] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.267, for MC 1.21.1
+[13:02:52] [modloading-worker-0/INFO] [Veil/]: Veil is initializing.
+[13:02:52] [modloading-worker-0/INFO] [YetAnotherConfigLib/]: Deserializing YACLConfig from '/tmp/bodycraft-runtime/game/config/yacl.json5'
+[13:02:52] [modloading-worker-0/INFO] [th.ko.ne.te.KotlinForForge/]: Kotlin For Forge Enabled!
+[13:02:52] [modloading-worker-0/WARN] [mixin/]: Method overwrite conflict for getCloak in playerAnimator-common.mixins.json:PlayerModelAccessor from mod playeranimator, previously written by dev.tr7zw.firstperson.mixins.PlayerModelMixin. Skipping method.
+[13:02:52] [modloading-worker-0/INFO] [Bodycam/]: Bodycam Forge experimental ready
+[13:02:52] [modloading-worker-0/INFO] [PFSolver/]: Presence Footsteps starting
+[13:02:52] [modloading-worker-0/INFO] [Ragdollified Amputation/]: Ragdollified Amputation loaded
+[13:02:52] [modloading-worker-0/INFO] [Ragdollified Amputation/]: TACZ found: gun hits will resolve headshots and impact points
+[13:02:52] [modloading-worker-0/WARN] [co.vi.ta.TaczTacticalBreaching/]: Unsupported Superb Warfare version 0.8.9.2; compatibility disabled.
+[13:02:53] [modloading-worker-0/INFO] [co.at.su.Mod/]: Setting ALSOFT_CONF via native putenv: ALSOFT_CONF=/var/folders/bm/1nsv6v796jn0dr7t4nyz29cr0000gn/T/sbw-openal7711842903411660536.conf
+[13:02:53] [modloading-worker-0/INFO] [co.at.su.Mod/]: ALSOFT_CONF set successfully
+[13:02:53] [modloading-sync-worker/INFO] [Moonlight/]: Initialized block sets in 4ms
+[13:02:54] [modloading-sync-worker/INFO] [co.ta.im.ImmersiveBallistic/]: Config cargada: /tmp/bodycraft-runtime/game/config/immersive_ballistic-common.toml
+[13:02:54] [modloading-sync-worker/INFO] [co.ta.im.ImmersiveBallistic/]: Datapack copiado (solo faltantes) en /tmp/bodycraft-runtime/game/tacz/immersive_ballistic (detalle por archivo en nivel DEBUG)
+[13:02:54] [Render thread/INFO] [Moonlight/]: Merging 2 images using mode MIN_AREA_NO_UPSCALE
+[13:02:54] [Render thread/INFO] [tacz/GunPackFinder]: Start scanning for gun packs in /tmp/bodycraft-runtime/game/tacz
+[13:02:54] [Render thread/INFO] [tacz/GunPackFinder]: - immersive_ballistic, Main namespace: tacztweaks
+[13:02:54] [Render thread/INFO] [tacz/GunPackFinder]: - tacz_default_gun, Main namespace: tacz
+[13:02:54] [Render thread/INFO] [tacz/GunPackFinder]: Found 2 possible gunpack(s) and added them to resource set.
+[13:02:54] [Render thread/INFO] [Veil/]: GL Debug unsupported
+[13:02:55] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: tacz_resources, vanilla, mod_resources, mod/moonlight, mod/pocket_fpv,dry_line,renaissance_qol, mod/geckolib, mod/playeranimator, mod/firstperson, mod/lithium, mod/tacz, mod/tacz_tactical_breaching, mod/trender, mod/kotlinforforge, mod/notenoughanimations, mod/curios, mod/cgm, mod/flywheel, mod/ponder, mod/immersive_weathering, mod/simplebedrockmodel, mod/neoforge, mod/cruor, mod/veil, mod/taczlights, mod/immediatelyfast, mod/zarith, mod/ragdollified, mod/ragdollifiedamp, mod/architectury, mod/immersive_ballistic, mod/ferritecore, mod/yet_another_config_lib_v3, mod/tacztweaks, mod/bodycam_experimental, mod/superbwarfare, mod/realisticpain, mod/transition, mod/tacz_lean_crawl, mod/tacz_fpm_compat, mod/framework, mod/cameraoverhaul, mod/cloth_config, mod/sound_physics_remastered, mod/renaissance_qa, mod/presencefootsteps, moonlight:merged_pack
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Starting Legacy Runtime Resource Generation for pack type CLIENT_RESOURCES with generators from mods [immersive_weathering]: [com.ordana.immersive_weathering.dynamicpack.ClientDynamicResourcesHandler@7d4e53ef]
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Generating runtime assets for pack immersive_weathering:generated_pack (immersive_weathering)
+[13:02:55] [Worker-Main-1/INFO] [co.or.im.ImmersiveWeathering/]: Generated runtime CLIENT_RESOURCES for pack immersive_weathering:generated_pack (immersive_weathering) in: 15 ms (multithreaded)
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Finished Legacy Runtime Resources Generation for 2 packs in a total of 15 ms
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Resource cache state for CLIENT_RESOURCES: up to date
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Starting runtime resource generation for pack type CLIENT_RESOURCES with generators [moonlight:dynamic_resources]
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Regenerating Dynamic CLIENT_RESOURCES Resources Provider [moonlight:dynamic_resources], requested by strategy REGEN_ON_EVERY_RELOAD
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Generated runtime CLIENT_RESOURCES for pack moonlight:dynamic_resources in 543.2 μs
+[13:02:55] [Worker-Main-1/INFO] [Moonlight/]: Finished runtime resources generation for 1 packs in a total of 1.653 ms 
+2026-11-29 13:02:55.533 java[23614:2788089] [JRSAppKitAWT markAppIsDaemon]: Process manager already initialized: can't fully enable headless mode.
+[13:02:55] [Worker-Main-3/INFO] [co.ta.im.ImmersiveBallistic/]: Datapack copiado (solo faltantes) en /tmp/bodycraft-runtime/game/tacz/immersive_ballistic (detalle por archivo en nivel DEBUG)
+[13:02:55] [Worker-Main-9/INFO] [co.at.su.Mod/]: Now Loading...
+* This Mod used to be made by MCreator *
+  _____  ______  __          __ 
+ / ____| |  __ \ \ \        / / 
+| (___   | |__) | \ \  /\  / /  
+ \___ \  |  __ (   \ \/  \/ /   
+ ____) | | |__) |   \  /\  /    
+|_____/  |_____/     \/  \/
+* Superb Warfare - Version: 0.8.9.2 *
+[13:02:55] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [moonlight] Starting version check at https://api.modrinth.com/updates/moonlight/neoforge_updates.json
+[13:02:55] [Worker-Main-3/INFO] [co.ta.im.ImmersiveBallistic/]: Tags auto-generados para namespaces: immersive_ballistic
+[13:02:55] [Worker-Main-3/INFO] [co.ta.im.ImmersiveBallistic/]: Tags renombrados a singular: blocks -> block
+[13:02:55] [Worker-Main-3/INFO] [co.ta.im.ImmersiveBallistic/]: Tags renombrados a singular: blocks -> block
+[13:02:55] [Worker-Main-3/INFO] [co.ta.im.ImmersiveBallistic/]: Tags renombrados a singular: blocks -> block
+[13:02:55] [Worker-Main-8/ERROR] [minecraft/Util]: Invalid path in pack: cgm:sounds/SOUND-LICENSE.txt, ignoring
+[13:02:55] [Render thread/INFO] [Moonlight/]: Initialized color sets in 18ms
+[13:02:55] [Worker-Main-8/ERROR] [minecraft/Util]: Invalid path in pack: superbwarfare:sounds/vehicle/ac_130h/Minigun_fire.wav, ignoring
+[13:02:55] [Worker-Main-7/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.1.05.hex, loading
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:shoot_cool_down for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:melee_cool_down for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:reload_state for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:aiming_progress for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:draw_cool_down for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:is_aiming for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:sprint_time for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:is_bolting for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [tacz/SYNCED_ENTITY_DATA_TAC_COPY]: Registered synced data key tacz:throwable_using for minecraft:living_entity
+[13:02:55] [Render thread/INFO] [Framework/SYNCED_ENTITY_DATA]: Registered synced data key cgm:aiming for minecraft:player
+[13:02:55] [Render thread/INFO] [Framework/SYNCED_ENTITY_DATA]: Registered synced data key cgm:reloading for minecraft:player
+[13:02:55] [Render thread/INFO] [Framework/SYNCED_ENTITY_DATA]: Registered synced data key cgm:shooting for minecraft:player
+[13:02:56] [Worker-Main-9/INFO] [FirstPersonModel/]: Loading FirstPerson Mod
+[13:02:56] [Worker-Main-7/INFO] [minecraft/UnihexProvider]: Found unifont_jp_patch-15.1.05.hex, loading
+[13:02:56] [Worker-Main-6/INFO] [co.ta.co.TaCZFirstpersonModelcompatibility/]: HELLO FROM CLIENT SETUP
+[13:02:56] [Worker-Main-6/INFO] [co.ta.co.TaCZFirstpersonModelcompatibility/]: MINECRAFT NAME >> RenaissanceQA
+[13:02:56] [Worker-Main-9/INFO] [Sound Physics - General/]: Reloading reverb parameters
+[13:02:56] [Worker-Main-9/INFO] [Sound Physics - General/]: Unknown sound in sound rate config: dry_line:deep_line_ambience
+[13:02:56] [Worker-Main-9/INFO] [Sound Physics - General/]: Using Cloth Config GUI
+[13:02:56] [Worker-Main-1/WARN] [minecraft/SpriteLoader]: Texture tacz_tactical_breaching:effect/muzzle_smoke_atlas with size 2172x724 limits mip level from 4 to 2
+[13:02:56] [Render thread/INFO] [co.ra.ra.Ragdollified/]: Entity Texture Features not found - using default textures only
+[13:02:56] [Render thread/INFO] [co.ra.ra.cl.co.BetterBloodOverlayCompat/]: Better Blood Overlay not found - ragdolls will render without blood
+[13:02:56] [Render thread/INFO] [co.ra.ra.cl.co.VisualHealthCompat/]: Visual Health not found - ragdolls will render without damage textures
+[13:02:56] [Render thread/INFO] [co.ra.ra.Ragdollified/]: Curios rendering compatibility initialized successfully
+[13:02:56] [Render thread/INFO] [co.ra.ra.Ragdollified/]: GeckoLib detected - animated armor support enabled
+[13:02:57] [NeoForge Version Check/WARN] [ne.ne.fm.VersionChecker/]: Failed to process update information
+java.lang.NullPointerException: Cannot invoke "java.util.Map.get(Object)" because "promos" is null
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.process(VersionChecker.java:173) ~[loader-4.0.45.jar:4.0] {}
+	at java.base/java.lang.Iterable.forEach(Iterable.java:75) [?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.VersionChecker$1.run(VersionChecker.java:105) [loader-4.0.45.jar%23156!/:4.0] {}
+[13:02:57] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [cameraoverhaul] Starting version check at https://github.com/Mirsario/Minecraft-CameraOverhaul/blob/dev/meta/ForgeUpdateCheck.json?raw=true
+[13:02:57] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [cameraoverhaul] Found status: AHEAD Current: 2.1.2-neoforge+mc.1.21-1.21.1 Target: null
+[13:02:57] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [sound_physics_remastered] Starting version check at https://update.maxhenkel.de/neoforge/sound_physics_remastered
+[13:02:57] [NeoForge Version Check/INFO] [ne.ne.fm.VersionChecker/]: [sound_physics_remastered] Found status: UP_TO_DATE Current: 1.21.1-1.5.2 Target: null
+[13:02:59] [Worker-Main-8/WARN] [minecraft/ModelManager]: Missing textures in model pocket_fpv:guarded_drone#inventory:
+    minecraft:textures/atlas/blocks.png:pocket_fpv:entity/drone
+[13:02:59] [Worker-Main-8/WARN] [minecraft/ModelManager]: Missing textures in model pocket_fpv:open_drone#inventory:
+    minecraft:textures/atlas/blocks.png:pocket_fpv:entity/drone
+[13:03:00] [Render thread/INFO] [Veil/]: Loaded 0 shader redirects, 0 replacements
+[13:03:00] [Render thread/INFO] [Veil/]: Skipping shader 'veil:light/indirect_sphere' (missing required features: compute, atomic_counter, shader_storage)
+[13:03:00] [Render thread/INFO] [Veil/]: Loaded 23 shaders from: pinwheel/shaders/program
+[13:03:00] [Render thread/INFO] [Veil/]: Multi-Bind unsupported, using legacy
+[13:03:00] [Worker-Main-6/INFO] [PonderIndex/]: Registering Ponder Scenes took 7.937 ms
+[13:03:00] [Worker-Main-6/INFO] [PonderIndex/]: Registering Ponder Tags took 499.2 μs
+[13:03:00] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[13:03:00] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13:03:00] [Render thread/INFO] [mojang/Library]: LibraryMixin: init called, will patch sound limits (static=4096, streaming=64)
+[13:03:00] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device MacBook Air Speakers
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: Initializing Sound Physics
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: EFX Extension recognized
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: Max auxiliary sends: 4
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: Aux slot 1 created
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: Aux slot 2 created
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: Aux slot 3 created
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: Aux slot 4 created
+[13:03:00] [Render thread/INFO] [Sound Physics - General/]: EFX ready
+[13:03:00] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[13:03:00] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 8192x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x0 minecraft:textures/atlas/particles.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:03:01] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[13:03:01] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:03:01] [Render thread/WARN] [minecraft/ShaderInstance]: Shader immersive_ballistic:block_fragment_modern could not find uniform named Light0_Direction in the specified shader program.
+[13:03:01] [Render thread/WARN] [minecraft/ShaderInstance]: Shader immersive_ballistic:block_fragment_modern could not find uniform named Light1_Direction in the specified shader program.
+[13:03:01] [Render thread/INFO] [ne.tk.ta.TaczLights/]: Loaded lights from 1 AttachmentDisplay display file(s)
+[13:03:03] [Render thread/INFO] [Veil/]: Compiled 69 vanilla shaders in 1.829 s
+[13:03:04] [Render thread/INFO] [flywheel/backend/shaders/]: Loaded 69 shader sources in 14.367 ms
+[13:03:04] [Render thread/INFO] [simplebedrockmodel/]: Loaded 2 particle definitions
+[13:03:04] [Render thread/INFO] [ne.ne.ne.cl.en.an.js.AnimationLoader/]: Loaded 0 entity animations
+[13:03:04] [Render thread/INFO] [Veil/]: Loaded 3 framebuffers
+[13:03:04] [Render thread/INFO] [Veil/]: Loaded 5 post pipelines
+[13:03:04] [Render thread/INFO] [Veil/]: Loaded 10 render types
+[13:03:04] [Render thread/INFO] [Veil/]: Enabled bloom pipeline
+[13:03:04] [Render thread/INFO] [Veil/]: Loaded 0 quasar particles
+[13:03:04] [Render thread/INFO] [Veil/]: Loaded 0 templates
+[13:03:04] [Render thread/INFO] [Veil/]: Loaded 0 modules
+[13:03:05] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:indirect' to 'flywheel:instancing'
+[13:03:05] [Render thread/INFO] [tacz/GunPackFinder]: Start scanning for gun packs in /tmp/bodycraft-runtime/game/tacz
+[13:03:05] [Render thread/INFO] [tacz/GunPackFinder]: - immersive_ballistic, Main namespace: tacztweaks
+[13:03:05] [Render thread/INFO] [tacz/GunPackFinder]: - tacz_default_gun, Main namespace: tacz
+[13:03:05] [Render thread/INFO] [tacz/GunPackFinder]: Found 2 possible gunpack(s) and added them to resource set.
+[13:03:05] [Render thread/INFO] [Moonlight/]: Starting Legacy Runtime Resource Generation for pack type SERVER_DATA with generators from mods [immersive_weathering]: [com.ordana.immersive_weathering.dynamicpack.ServerDynamicResourcesHandler@22aa2b72]
+[13:03:05] [Render thread/INFO] [Moonlight/]: Generating runtime assets for pack immersive_weathering:generated_pack (immersive_weathering)
+[13:03:05] [Render thread/INFO] [co.or.im.ImmersiveWeathering/]: Generated runtime SERVER_DATA for pack immersive_weathering:generated_pack (immersive_weathering) in: 10 ms (multithreaded)
+[13:03:05] [Render thread/INFO] [Moonlight/]: Finished Legacy Runtime Resources Generation for 2 packs in a total of 10 ms
+[13:03:06] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag tacztweaks:foliage as it is missing following references: 
+	minecraft:grass (from tacz_resources)
+[13:03:06] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag tacztweaks:plant as it is missing following references: 
+	minecraft:grass (from tacz_resources)
+[13:03:06] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag tacztweaks:air as it is missing following references: 
+	#tacztweaks:plant (from tacz_resources)
+[13:03:06] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 2386 recipes
+[13:03:06] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2047 advancements
+[13:03:06] [Render thread/INFO] [Curios API/]: Loaded 13 curio slots
+[13:03:06] [Render thread/INFO] [Curios API/]: Loaded 1 curio entities
+[13:03:06] [Render thread/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:rune","colors":{"default":"quark:blank_rune"},"replace":false}. Ignoring
+[13:03:06] [Render thread/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"suppsquared:sack","colors":{"default":"supplementaries:sack"},"replace":false}. Ignoring
+[13:03:06] [Render thread/INFO] [Moonlight/]: Failed to load custom color set definition {"id":"quark:shard","colors":{"default":"quark:clear_shard"},"replace":false}. Ignoring
+[13:03:06] [Render thread/INFO] [tacz/]: Prepared gun pack sync: 206581 bytes -> 27345 compressed bytes, 1 part(s)
+[13:03:07] [Render thread/INFO] [co.or.im.ImmersiveWeathering/]: Loaded 78 block growths configurations
+[13:03:07] [Render thread/INFO] [co.or.im.ImmersiveWeathering/]: Loaded 14 liquid generators configurations
+[13:03:07] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.1
+[13:03:07] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[13:03:07] [Server thread/INFO] [Framework/]: Loading server configs...
+[13:03:07] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:03:07] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:03:07] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13:03:07] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 212 ms
+[13:03:07] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[13:03:07] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[13:03:07] [Render thread/INFO] [FirstPersonModel/]: Loading PlayerAnimator support!
+[13:03:07] [Render thread/INFO] [FirstPersonModel/]: Loaded Vanilla Hands items: []
+[13:03:07] [Render thread/INFO] [FirstPersonModel/]: Loaded Auto Disable items: []
+[13:03:08] [Render thread/INFO] [tacz/GunPackFinder]: Start scanning for gun packs in /tmp/bodycraft-runtime/game/tacz
+[13:03:08] [Render thread/INFO] [tacz/GunPackFinder]: - immersive_ballistic, Main namespace: tacztweaks
+[13:03:08] [Render thread/INFO] [tacz/GunPackFinder]: - tacz_default_gun, Main namespace: tacz
+[13:03:08] [Render thread/INFO] [tacz/GunPackFinder]: Found 2 possible gunpack(s) and added them to resource set.
+Lithium Cached BlockState Flags are disabled!
+[13:03:08] [Server thread/INFO] [minecraft/PlayerList]: RenaissanceQA[local:E:2a6c892a] logged in with entity id 1 at (4119.5, 62.0, 49.5)
+[13:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: RenaissanceQA joined the game
+[13:03:08] [Render thread/WARN] [flywheel/]: Flywheel backend fell back from 'flywheel:indirect' to 'flywheel:instancing'
+[13:03:08] [Render thread/INFO] [flywheel/]: Started 4 worker threads
+[13:03:10] [Render thread/INFO] [Moonlight/]: Overriding configs moonlight-common.toml with synced configs (editable)
+[13:03:10] [Render thread/INFO] [Moonlight/]: Synced moonlight-common.toml configs
+[13:03:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [TACZ] The following content packs do not declare support for Minecraft 1.21.1 and may need conversion.\nTACZ will still attempt to load them, but some content may not work correctly. [Conversion guide] [Don't show again]\n  - immersive_ballistic
+[13:03:10] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 35 advancements
+[13:03:11] [Render thread/INFO] [co.vi.ta.TaczTacticalBreaching/]: TaCZ Tactical Breaching effect rendering: sodiumLikeLoaded=false, irisLikeLoaded=false, sodiumSafeRendering=true, safeRenderingActive=true
+[13:03:11] [Render thread/WARN] [minecraft/ShaderInstance]: Shader immersive_ballistic:block_fragment_modern could not find uniform named Light0_Direction in the specified shader program.
+[13:03:11] [Render thread/WARN] [minecraft/ShaderInstance]: Shader immersive_ballistic:block_fragment_modern could not find uniform named Light1_Direction in the specified shader program.
+[13:03:12] [Render thread/WARN] [tacz/]: [TACZ Sound] Missing tacz_sounds resource and fallback sound event, skipped. sound=minecraft:p24_pi_golf17_stockskel_raise, path=minecraft:tacz_sounds/p24_pi_golf17_stockskel_raise.ogg
+[13:03:12] [Render thread/INFO] [Veil/]: Finished uploading vanilla shaders
+[Renaissance QA] buttons=[Mission, Primary, Sidearm, Attachments, Gadget, Uniforms, Changelogs, Close, Start match, Test on range, ‹  Back, 3 sectors, Normal, Current game, Network, Settings]
+[Renaissance QA] PASS operation selector absent from UI
+[Renaissance QA] PASS sector count control retained
+[Renaissance QA] PASS host flags persisted
+[Renaissance] sector pool=[0, 1, 2, 3, 4, 5] plan=[1, 3, 5, 0, 4]
+[13:03:16] [Server thread/INFO] [co.ar.dr.DeepLine/]: Deep Line sector 1: 3 rooms ([church_crypt_b, mine_gallery, supply_depot]), 24 enemy markers
+[Renaissance QA] PASS normal match start creates unified run
+[Renaissance QA] screenshot Saved screenshot as renaissance-menu.png
+[13:03:16] [Render thread/WARN] [tacz/]: [TACZ Sound] Missing tacz_sounds resource and fallback sound event, skipped. sound=minecraft:sks_tactical_draw, path=minecraft:tacz_sounds/sks_tactical_draw.ogg
+[13:03:16] [Render thread/WARN] [tacz/]: [TACZ Sound] Missing tacz_sounds resource and fallback sound event, skipped. sound=minecraft:p25_pi_decho_raise_grab, path=minecraft:tacz_sounds/p25_pi_decho_raise_grab.ogg
+[Renaissance QA] PASS live map packet received
+[Renaissance QA] PASS chest white texture pixel
+[Renaissance QA] PASS chest 1px diagonal outline
+[Renaissance QA] PASS outline stops after 1px
+[Renaissance QA] PASS closed door turquoise ABGR
+[Renaissance QA] PASS open door turquoise ABGR
+[Renaissance QA] PASS height changes same ink as floor
+[Renaissance QA] PASS host flags synchronized to client
+[Renaissance QA] screenshot Saved screenshot as renaissance-map144.png
+[Renaissance QA] PASS five QoL toggles plus Back
+[Renaissance QA] MAP QOL COMPLETE
+[Renaissance QA] screenshot Saved screenshot as renaissance-qol144.png
+[13:03:23] [Server thread/INFO] [co.ar.dr.Match/]: Deep Line sector 1: 9 guards from 24 enemy markers and 19 posts
+[Renaissance QA] screenshot Saved screenshot as renaissance-minimap144.png
+[Renaissance QA] PASS comparison camera fixed
+[Lighting QA] lamps-on scene=2 grade=0.75 lamps=true pos=(4121.5, 62.0, 74.5) yaw=0.0
+[Lighting QA] screenshot Saved screenshot as lighting-lamps-on.png
+[Renaissance QA] PASS comparison camera fixed
+[Lighting QA] lamps-off scene=2 grade=0.75 lamps=false pos=(4121.5, 62.0, 74.5) yaw=0.0
+[Lighting QA] screenshot Saved screenshot as lighting-lamps-off.png
+[Renaissance QA] PASS comparison camera fixed
+[Lighting QA] grade-on-interior scene=2 grade=0.75 lamps=false pos=(4121.5, 62.0, 74.5) yaw=0.0
+[Lighting QA] screenshot Saved screenshot as lighting-grade-on-interior.png
+[Renaissance QA] PASS comparison camera fixed
+[Lighting QA] grade-off-interior scene=2 grade=0.0 lamps=false pos=(4121.5, 62.0, 74.5) yaw=0.0
+[Lighting QA] screenshot Saved screenshot as lighting-grade-off-interior.png
+[Renaissance QA] PASS comparison camera fixed
+[Lighting QA] grade-on-window scene=4 grade=0.75 lamps=false pos=(4121.5, 62.0, 74.5) yaw=0.0
+[Lighting QA] screenshot Saved screenshot as lighting-grade-on-window.png
+[Renaissance QA] PASS comparison camera fixed
+[Lighting QA] grade-off-window scene=4 grade=0.0 lamps=false pos=(4121.5, 62.0, 74.5) yaw=0.0
+[Lighting QA] COMPLETE 6/6
+[Lighting QA] screenshot Saved screenshot as lighting-grade-off-window.png
+WARNING: A Java agent has been loaded dynamically (/tmp/bodycraft-map/debug/probe.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+WARNING: A Java agent has been loaded dynamically (/tmp/bodycraft-map/debug/probe.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+WARNING: A Java agent has been loaded dynamically (/tmp/bodycraft-map/debug/probe2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[Renaissance QA] PASS enemy frame captured with shared LOS/projection
+[Renaissance QA] PASS enemy frame captured with shared LOS/projection
+[Renaissance QA] PASS actual damage delivered hitmarker packet
+[Renaissance QA] COMBAT LAYOUT COMPLETE
+[Renaissance QA] screenshot Saved screenshot as renaissance-combat-layout144.png

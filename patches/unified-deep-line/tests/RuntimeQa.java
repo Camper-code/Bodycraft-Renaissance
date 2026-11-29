@@ -20,6 +20,7 @@ public final class RuntimeQa {
     static volatile int state;
     static int clientTicks, serverTicks;
     static boolean failed;
+    static int enemyTicks;static volatile boolean damageRequested;static net.minecraft.world.entity.LivingEntity target;
     static Class<?> matchClass, lineClass;
     static Object match;
     public RuntimeQa() {
@@ -50,6 +51,32 @@ public final class RuntimeQa {
         System.err.println("[Renaissance QA] FAILED state=" + state);
     }
     void server(ServerTickEvent.Post event) {
+        if(state==20&&Boolean.getBoolean("renaissance.qa.combat")){try{
+            var server=event.getServer();var p=server.getPlayerList().getPlayers().getFirst();
+            net.campstudio.renaissance.QolMod.change(p,31);
+            target=com.artem.dryline.Match.testGuard(new Vec3(p.getX()-1.3,p.getY(),p.getZ()+7),180);
+            ((net.minecraft.world.entity.Mob)target).setNoAi(true);target.setPos(p.getX()-1.3,p.getY(),p.getZ()+7);
+            var ally=com.artem.dryline.Match.testGuard(new Vec3(p.getX()+1.8,p.getY(),p.getZ()+7),180);ally.setNoAi(true);ally.setPos(p.getX()+1.8,p.getY(),p.getZ()+7);
+            if(p.getTeam()!=null)server.getScoreboard().addPlayerToTeam(ally.getScoreboardName(),(net.minecraft.world.scores.PlayerTeam)p.getTeam());
+
+            p.getInventory().add(new net.minecraft.world.item.ItemStack(com.artem.dryline.ArmorPlates.ARMOR_PLATE.get(),3));
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.item.ItemStack(com.artem.pocketfpv.PocketFpv.OPEN_DRONE.get()));
+            state=30;
+        }catch(Exception ex){failure(ex);}}
+        if(state==30&&damageRequested){
+            var p=event.getServer().getPlayerList().getPlayers().getFirst();
+            target.hurt(p.damageSources().playerAttack(p),1);damageRequested=false;
+        }
+        if(state==20){try{
+            var server=event.getServer();var p=server.getPlayerList().getPlayers().getFirst();
+            server.setUsesAuthentication(false);
+            ((net.minecraft.client.server.IntegratedServer)server).publishServer(net.minecraft.world.level.GameType.ADVENTURE,false,25566);
+            System.out.println("[Renaissance QA] LAN READY localhost:25566");state=21;
+        }catch(Exception ex){failure(ex);}}
+        if(state==21&&java.nio.file.Files.exists(java.nio.file.Path.of("/tmp/bodycraft-map/guest-denied.txt"))){
+            net.campstudio.renaissance.QolMod.change(event.getServer().getPlayerList().getPlayers().getFirst(),5);state=22;
+        }
+        if(state>=12 && state<20&&!event.getServer().getPlayerList().getPlayers().isEmpty())try{LightingQa.server(event.getServer().getPlayerList().getPlayers().getFirst());}catch(Exception ex){failure(ex);}
         if (failed || state > 5 || event.getServer().getPlayerList().getPlayers().isEmpty()) return;
         try {
             if (matchClass == null) {
@@ -64,8 +91,10 @@ public final class RuntimeQa {
             }
             if (state == 3) {
                 ServerPlayer player = event.getServer().getPlayerList().getPlayers().getFirst();
+                net.campstudio.renaissance.QolMod.change(player,31);
+                check(net.campstudio.renaissance.QolMod.flags(player.server)==31,"host flags persisted");
                 int[] codes = {0,1,2,110,120,130};
-                for (int type = 0; type < 6; type++) {
+                for (int type = 0; type < (Boolean.getBoolean("renaissance.qa.fast")?0:6); type++) {
                     System.setProperty("renaissance.qa.type", Integer.toString(type));
                     Object run = invoke(lineClass, "create", get(match,"arena"), List.of(player), get(match,"difficulty"), 0, 1);
                     check(run != null, "type " + type + " generated");
@@ -100,7 +129,21 @@ public final class RuntimeQa {
     void client(ClientTickEvent.Post event) {
         Minecraft mc=Minecraft.getInstance();
         if (failed || mc.player==null || mc.level==null) return;
+        if(mc.player.getName().getString().equals("RenaissanceGuest")){try{GuestQa.client(mc);}catch(Exception ex){failure(ex);}return;}
         try {
+            if(state>=12&&state<20){LightingQa.client(mc);return;}
+            if(state==30&&++enemyTicks>30){
+                Object subjects=get(Class.forName("com.artem.dryline.client.EnemyFrames"),"subjects");
+                if(!((java.util.List<?>)subjects).isEmpty()&&!damageRequested){
+                    check(true,"enemy frame captured with shared LOS/projection");damageRequested=true;
+                }
+                if(((Number)get(com.artem.dryline.client.QolClient.class,"hitUntil")).longValue()>System.nanoTime()){
+                    check(true,"actual damage delivered hitmarker packet");
+                    Screenshot.grab(mc.gameDirectory,"renaissance-combat-layout144.png",mc.getMainRenderTarget(),m->System.out.println("[Renaissance QA] screenshot "+m.getString()));
+                    state=31;System.out.println("[Renaissance QA] COMBAT LAYOUT COMPLETE");
+                }
+                return;
+            }
             if (state==1) {
                 Class<?> client=Class.forName("com.artem.dryline.client.LineClient");
                 Object status=invoke(client,"currentStatus");
@@ -119,6 +162,46 @@ public final class RuntimeQa {
                 check(buttons.stream().anyMatch(x->x.toLowerCase(Locale.ROOT).contains("sectors")),"sector count control retained");
                 Screenshot.grab(mc.gameDirectory,"renaissance-menu.png",mc.getMainRenderTarget(),m->System.out.println("[Renaissance QA] screenshot "+m.getString()));
                 mc.setScreen(null); state=3;
+            }
+            if(state==4 && Boolean.getBoolean("renaissance.qa.map") && clientTicks==99) {
+                Class<?> map=Class.forName("com.artem.dryline.client.DeepLineMap");
+                Object sector=get(map,"sector"); check(sector!=null,"live map packet received");
+                int width=(int)get(sector,"width"),depth=(int)get(sector,"depth");
+                int level=((Number)invoke(sector,"levelAt",mc.player.getY())).intValue();
+                byte[] cells=((byte[][])get(sector,"terrain"))[level];
+                // Isolated colour fixture on real map texture; no owner world is used.
+                int ox=width/2-7,oz=depth/2-4;
+                for(int z=0;z<9;z++)for(int x=0;x<15;x++)cells[ox+x+(oz+z)*width]=1;
+                cells[ox+3+(oz+4)*width]=7;cells[ox+7+(oz+4)*width]=4;
+                cells[ox+9+(oz+4)*width]=5;cells[ox+12+(oz+4)*width]=6;
+                set(sector,"paintedVersion",-1);invoke(sector,"paint",level);
+                Object image=invoke(get(sector,"texture"),"getPixels");
+                check(((Number)invoke(image,"getPixelRGBA",ox+3,oz+4)).intValue()==-1,"chest white texture pixel");
+                check(((Number)invoke(image,"getPixelRGBA",ox+2,oz+3)).intValue()==-1,"chest 1px diagonal outline");
+                check(((Number)invoke(image,"getPixelRGBA",ox+1,oz+4)).intValue()!=-1,"outline stops after 1px");
+                check(((Number)invoke(image,"getPixelRGBA",ox+7,oz+4)).intValue()==0xffd0e040,"closed door turquoise ABGR");
+                check(((Number)invoke(image,"getPixelRGBA",ox+9,oz+4)).intValue()==0xffd0e040,"open door turquoise ABGR");
+                check(invoke(image,"getPixelRGBA",ox+12,oz+4).equals(invoke(image,"getPixelRGBA",ox+12,oz+3)),"height changes same ink as floor");
+                image.getClass().getMethod("writeToFile",java.nio.file.Path.class).invoke(image,java.nio.file.Path.of("/tmp/bodycraft-map/map-texture.png"));
+                Class<?> screen=Class.forName("com.artem.dryline.client.OperationsScreen");
+                Constructor<?> ctor=screen.getDeclaredConstructors()[0];ctor.setAccessible(true);
+                Object ui=ctor.newInstance(invoke(Class.forName("com.artem.dryline.client.LineClient"),"currentStatus"));
+                set(ui,"tab",7);mc.setScreen((Screen)ui);state=8;clientTicks=0;
+            }
+            if(state==8 && ++clientTicks>40) {
+                Screenshot.grab(mc.gameDirectory,"renaissance-map144.png",mc.getMainRenderTarget(),m->System.out.println("[Renaissance QA] screenshot "+m.getString()));
+                check(com.artem.dryline.client.QolClient.flags==31,"host flags synchronized to client");
+                Class<?> q=Class.forName("com.artem.dryline.client.QolClient$QolScreen");Constructor<?> ctor=q.getDeclaredConstructors()[0];ctor.setAccessible(true);
+                mc.setScreen((Screen)ctor.newInstance(mc.screen));state=10;clientTicks=0;
+            }
+            if(state==10 && ++clientTicks>40){
+                check(mc.screen.children().stream().filter(b->b instanceof Button).count()==6,"five QoL toggles plus Back");
+                Screenshot.grab(mc.gameDirectory,"renaissance-qol144.png",mc.getMainRenderTarget(),m->System.out.println("[Renaissance QA] screenshot "+m.getString()));
+                mc.setScreen(null);com.artem.dryline.client.QolClient.hit();state=11;clientTicks=0;
+            }
+            if(state==11 && ++clientTicks>2){
+                Screenshot.grab(mc.gameDirectory,"renaissance-minimap144.png",mc.getMainRenderTarget(),m->System.out.println("[Renaissance QA] screenshot "+m.getString()));
+                System.out.println("[Renaissance QA] MAP QOL COMPLETE");state=12;
             }
             if(state==4 && ++clientTicks>100) {
                 Screenshot.grab(mc.gameDirectory,"renaissance-game.png",mc.getMainRenderTarget(),m->System.out.println("[Renaissance QA] screenshot "+m.getString()));
