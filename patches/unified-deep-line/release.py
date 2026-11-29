@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build a numeric-version update pack from a previous verified Renaissance pack."""
-import argparse,hashlib,json,pathlib,zipfile
+import argparse,hashlib,json,pathlib,zipfile,re
 p=argparse.ArgumentParser();p.add_argument('previous',type=pathlib.Path);p.add_argument('jar',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);p.add_argument('--version',default='1.4.4');p.add_argument('--notes-file',type=pathlib.Path);p.add_argument('--notes-uk-file',type=pathlib.Path);a=p.parse_args()
-version=a.version;name=f'BodyCraft-Renaissance-{version}-NeoForge-1.21.1.zip';a.out.mkdir(parents=True,exist_ok=True)
+version=a.version
+if not re.fullmatch(r'(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}',version):p.error('Native launcher requires exactly three numeric version components, e.g. 1.5.0')
+name=f'BodyCraft-Renaissance-{version}-NeoForge-1.21.1.zip';a.out.mkdir(parents=True,exist_ok=True)
 notes='''# Bodycraft Renaissance 1.4.4 — Quality of Life
 
 - Host-controlled Quality of Life: hitmarker, red enemy frames with the same visibility/projection rules as friendly frames, heading-up minimap, unvisited-room outlines, and exit-direction arrow. Guests receive the host settings and cannot change them; settings persist with the world.

@@ -23,10 +23,21 @@ public final class GunPivot {
   if(!java.util.Objects.equals(gun,id)){gun=id;sampled=false;}
   boolean reload=BodyMotion.reloadPoseWeight()>0;
   float ads=(float)Mth.smoothstep(Mth.clamp(IClientPlayerGunOperator.fromLocalPlayer(player).getClientAimingProgress(1f),0f,1f));
-  if(!reload&&sampled){x=Mth.lerp(ads,center.x,x);y=Mth.lerp(ads,center.y,y);z=Mth.lerp(ads,center.z,z);}
   if(!reload)pose.translate(-.08f*(1f-ads),.12f*(1f-ads),-.35f*(1f-ads));
-  pose.rotateAround(rotation,x,y,z);
+  if(!reload&&sampled){
+   float local=localFraction(rotation)*(1f-ads);
+   // Same total angular orientation; excess rotation is carried by the torso.
+   pose.rotateAround(new Quaternionf().slerp(rotation,1f-local),x,y,z);
+   pose.rotateAround(new Quaternionf().slerp(rotation,local),center.x,center.y,center.z);
+  }else pose.rotateAround(rotation,x,y,z);
   inverseHead.set(pose.last().pose()).invert();awaiting=!reload&&player==Minecraft.getInstance().player;
+ }
+ public static float localFraction(Quaternionf rotation){
+  float angle=2f*(float)java.lang.Math.acos(Mth.clamp(java.lang.Math.abs(rotation.w),0f,1f));
+  float start=(float)java.lang.Math.toRadians(3),tail=(float)java.lang.Math.toRadians(1);
+  if(angle<=start)return 1f;
+  float local=start+tail*(float)-java.lang.Math.expm1(-(angle-start)/tail);
+  return Mth.clamp(local/angle,0f,1f);
  }
  private static Vector3f anchor(PoseStack pose,List<BedrockPart> path){
   if(path==null||path.isEmpty())return null;
