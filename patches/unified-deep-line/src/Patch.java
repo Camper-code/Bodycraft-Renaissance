@@ -23,6 +23,7 @@ public final class Patch implements Opcodes {
     }
     public static void main(String[] args) throws Exception {
         Path root = Path.of(args[0]);
+        boolean green=args.length>1 && args[1].equals("green");
         for (String name : List.of(LINE, "com/artem/dryline/Match", "com/artem/dryline/client/OperationsScreen", "com/artem/dryline/DeepOperation")) {
             Path file = root.resolve(name + ".class");
             ClassNode c = new ClassNode();
@@ -137,6 +138,169 @@ public final class Patch implements Opcodes {
         }
         if (initialized != 1 || codes != 1 || themed != 1 || variants < 8 || hidden != 1 || operationKeys != 1 || operationClicks != 1)
             throw new IllegalStateException("Patch count mismatch: " + List.of(initialized, codes, themed, variants, hidden, operationKeys, operationClicks));
+        if(green) green(root);
         System.out.println("Patch verified: " + variants + " geometry-stage sites; six-sector schedule; unified names; operation control removed");
+    }
+
+    static void green(Path root) throws Exception {
+        Map<Integer,Integer> palette=new HashMap<>();
+        int[][] pairs={
+            {0xffef7477,0xff72d993},{0xffe96b70,0xff48bd75},{0xffff8b8e,0xff91ecaa},
+            {0xff100d0e,0xff0b1410},{0xff28191b,0xff14281d},{0xfff3eeee,0xffedf5ef},
+            {0xffafa2a4,0xffa2b8aa},{0xff8f777a,0xff6f8978},{0x72735458,0x7242654e},
+            {0x153d2224,0x15223d2c},{0x3016090b,0x3009160e},{0x6e632f36,0x6e23533a},
+            {0x8c100d0e,0x8c0b1410},{0xd0100d0e,0xd00b1410},{0xf0141012,0xf00c1912},
+            {0xff141012,0xff0c1912},{0xff191314,0xff101e16},{0xff332126,0xff213b2b},
+            {0x2a94636a,0x2a639474},{0x424e3035,0x422b4b35},{0x46632f36,0x4623533a},
+            {0x4c6b3740,0x4c295b3b},{0x66130e10,0x660b1811},{0x805e2d35,0x80255035},
+            {0xb334181d,0xb3183424},{0xff090709,0xff070d09},{0xff1e1215,0xff121e17},
+            {0x105b3b42,0x103b5b47},{0x7d3a43,0x3a7d51},{0xe66f73,0x6fe694},
+            {0x452831,0x284535},{0xea7178,0x71ea9c},{0xff736b,0x72d993},
+            {0xe47a7a,0x72d993},{0xa9565c,0x56a970}
+        };
+        for(int[] p:pairs)palette.put(p[0],p[1]);
+        // Reviewed colour literals from HUD, map, notes and vanilla menu theme mixins.
+        // The camera recording overlay is intentionally outside this allowlist.
+        int[][] extra={{0x00120b0d,0x000b120d},
+            {0x00140d10,0x000d140f},
+            {0x00171112,0x00111713},
+            {0x0024191b,0x0019241d},
+            {0x00272125,0x00212723},
+            {0x00342c30,0x002c342f},
+            {0x0044383b,0x0038443c},
+            {0x00452831,0x00284532},
+            {0x004b4244,0x00424b45},
+            {0x00625154,0x00516257},
+            {0x007d3a43,0x003a7d50},
+            {0x00a9565c,0x0056a972},
+            {0x00afa2a4,0x00a2afa6},
+            {0x00e47a7a,0x007ae49d},
+            {0x00e66f73,0x006fe697},
+            {0x00ea7178,0x0071ea99},
+            {0x00ef7477,0x0074ef9d},
+            {0x00f2b8ba,0x00b8f2cb},
+            {0x00f3eeee,0x00eef3f0},
+            {0x00ff736b,0x006bff9c},
+            {0x105b3b42,0x103b5b46},
+            {0x153d2224,0x15223d2b},
+            {0x1cef7477,0x1c74ef9d},
+            {0x2a94636a,0x2a639473},
+            {0x3016090b,0x3009160d},
+            {0x33735458,0x3354735e},
+            {0x33e66f73,0x336fe697},
+            {0x404e3035,0x40304e3a},
+            {0x424e3035,0x42304e3a},
+            {0x46632f36,0x462f6340},
+            {0x4c6b3740,0x4c376b48},
+            {0x55ef7477,0x5574ef9d},
+            {0x59e66f73,0x596fe697},
+            {0x66130e10,0x660e1310},
+            {0x66301a1c,0x661a3021},
+            {0x6e632f36,0x6e2f6340},
+            {0x72735458,0x7254735e},
+            {0x804e3035,0x80304e3a},
+            {0x805e2d35,0x802d5e3d},
+            {0x8c100d0e,0x8c0d100e},
+            {0x9fe96b70,0x9f6be995},
+            {0xa0120b0d,0xa00b120d},
+            {0xa8120b0d,0xa80b120d},
+            {0xaa171012,0xaa101712},
+            {0xad120b0d,0xad0b120d},
+            {0xad130c0f,0xad0c130e},
+            {0xb0120b0d,0xb00b120d},
+            {0xb334181d,0xb3183421},
+            {0xb9a74650,0xb946a766},
+            {0xbb120b0d,0xbb0b120d},
+            {0xc0120b0d,0xc00b120d},
+            {0xc8ef7477,0xc874ef9d},
+            {0xca120b0d,0xca0b120d},
+            {0xd0100d0e,0xd00d100e},
+            {0xf0141012,0xf0101411},
+            {0xf91b1113,0xf9111b14},
+            {0xff100d0e,0xff0d100e},
+            {0xff120d0f,0xff0d120f},
+            {0xff141012,0xff101411},
+            {0xff150d11,0xff0d1510},
+            {0xff151012,0xff101512},
+            {0xff191314,0xff131915},
+            {0xff1e1215,0xff121e16},
+            {0xff1f171a,0xff171f1a},
+            {0xff25191d,0xff19251d},
+            {0xff28191b,0xff19281e},
+            {0xff332126,0xff213327},
+            {0xff392a2e,0xff2a392f},
+            {0xff4d2329,0xff234d31},
+            {0xff6f5440,0xff406f50},
+            {0xff754751,0xff477556},
+            {0xff7a6668,0xff667a6d},
+            {0xff8a8486,0xff848a86},
+            {0xff8f777a,0xff778f7f},
+            {0xff9a8185,0xff819a89},
+            {0xffac9c9e,0xff9caca1},
+            {0xffafa2a4,0xffa2afa6},
+            {0xffb9824f,0xff4fb972},
+            {0xffc7b2b6,0xffb2c7b9},
+            {0xffcdb9bd,0xffb9cdc0},
+            {0xffd25158,0xff51d27c},
+            {0xffd2575c,0xff57d280},
+            {0xffd2bfc2,0xffbfd2c5},
+            {0xffd2c6c6,0xffc6d2ca},
+            {0xffe5484f,0xff48e57c},
+            {0xffe6d8da,0xffd8e6dd},
+            {0xffe96b70,0xff6be995},
+            {0xffef7477,0xff74ef9d},
+            {0xfff0b45e,0xff5ef08f},
+            {0xfff0e7e7,0xffe7f0ea},
+            {0xfff3eeee,0xffeef3f0},
+            {0xfff4e9e9,0xffe9f4ed},
+            {0xffff767c,0xff76ffa4},
+            {0xffff8b8e,0xff8bffb2}};
+        for(int[] p:extra)palette.putIfAbsent(p[0],p[1]);
+        int replacements=0,logos=0,subtitles=0;
+        for(Path path:Files.walk(root.resolve("com/artem/dryline/client")).filter(p->p.toString().endsWith(".class")).toList()) {
+            String file=path.getFileName().toString();
+            if(!List.of("ChangelogFeed", "TabletScreen", "TabletDevice", "TabletHands", "TabletHousing", "LineScreen", "MenuTheme", "Logo", "OperationsScreen", "LineClient", "DeepLineClient", "DeepLineMap", "ChangelogPanel", "ChangelogNotes", "MatchRecords", "RangeHelp", "PlateHud", "DressingClient", "TeammateFrames", "TabletNotices", "TabletGlass", "ButtonThemeMixin", "ScreenThemeMixin", "SplashThemeMixin", "WorldLoadingThemeMixin", "PauseScreenMixin", "ConnectScreenMixin").stream().anyMatch(n->file.equals(n+".class")||file.startsWith(n+"$")))continue;
+            ClassNode c=new ClassNode();new ClassReader(Files.readAllBytes(path)).accept(c,0);
+            for(FieldNode f:c.fields)if(f.value instanceof Integer v && palette.containsKey(v))f.value=palette.get(v);
+            for(MethodNode m:c.methods)for(AbstractInsnNode i:m.instructions.toArray()) {
+                if(i instanceof LdcInsnNode url && url.cst instanceof String value && value.equals("https://api.github.com/repos/MrStiv2/BODYCRAFT/releases?per_page=100")) url.cst="https://api.github.com/repos/Camper-code/Bodycraft-Renaissance/releases?per_page=100";
+                AbstractInsnNode previous=i.getPrevious();
+                while(previous!=null&&previous.getOpcode()<0)previous=previous.getPrevious();
+                if(file.equals("Logo.class")&&m.name.equals("draw")&&i.getOpcode()==RETURN&&previous instanceof MethodInsnNode last&&last.name.equals("popPose")) {
+                    InsnList subtitle=new InsnList();
+                    String tablet="com/artem/dryline/client/TabletScreen";
+                    subtitle.add(new VarInsnNode(ALOAD,0));
+                    subtitle.add(new LdcInsnNode("RENAISSANCE"));
+                    subtitle.add(new MethodInsnNode(INVOKESTATIC,tablet,"styled","(Ljava/lang/String;)Lnet/minecraft/network/chat/Component;",false));
+                    subtitle.add(new VarInsnNode(FLOAD,1));subtitle.add(new VarInsnNode(FLOAD,3));
+                    subtitle.add(new LdcInsnNode(0.29f));subtitle.add(new InsnNode(FMUL));subtitle.add(new InsnNode(FADD));
+                    subtitle.add(new MethodInsnNode(INVOKESTATIC,"java/lang/Math","round","(F)I",false));
+                    subtitle.add(new VarInsnNode(FLOAD,2));subtitle.add(new VarInsnNode(FLOAD,3));
+                    subtitle.add(new LdcInsnNode(1f/6.9659863f+0.018f));subtitle.add(new InsnNode(FMUL));subtitle.add(new InsnNode(FADD));
+                    subtitle.add(new MethodInsnNode(INVOKESTATIC,"java/lang/Math","round","(F)I",false));
+                    subtitle.add(new VarInsnNode(FLOAD,3));subtitle.add(new LdcInsnNode(1f/160f));subtitle.add(new InsnNode(FMUL));
+                    subtitle.add(new VarInsnNode(FLOAD,4));subtitle.add(new LdcInsnNode(255f));subtitle.add(new InsnNode(FMUL));
+                    subtitle.add(new MethodInsnNode(INVOKESTATIC,"java/lang/Math","round","(F)I",false));
+                    subtitle.add(new IntInsnNode(BIPUSH,24));subtitle.add(new InsnNode(ISHL));
+                    subtitle.add(new LdcInsnNode(0x72d993));subtitle.add(new InsnNode(IOR));
+                    subtitle.add(new MethodInsnNode(INVOKESTATIC,tablet,"drawAt","(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/network/chat/Component;IIFI)V",false));
+                    m.instructions.insertBefore(i,subtitle);
+                    subtitles++;
+                }
+                if(i instanceof LdcInsnNode ldc && ldc.cst instanceof Integer v && palette.containsKey(v)) {ldc.cst=palette.get(v);replacements++;}
+                if(file.equals("TabletHands$ScreenLight.class")&&m.name.equals("tint")&&i instanceof LdcInsnNode ldc&&ldc.cst instanceof Float v) {
+                    if(v==0.5490196f)ldc.cst=0.0f;
+                    else if(v==0.5803921f)ldc.cst=0.4f;
+                }
+                if(file.equals("TabletHands$ScreenLight.class")&&m.name.equals("tint")&&i.getOpcode()==FCONST_0)
+                    m.instructions.set(i,new LdcInsnNode(0.55f));
+                if(file.equals("Logo.class")&&m.name.equals("texture")&&i instanceof MethodInsnNode invoke&&invoke.owner.equals("com/mojang/blaze3d/platform/NativeImage")&&invoke.name.equals("read")) {
+                    InsnList code=new InsnList();code.add(new InsnNode(DUP));code.add(new MethodInsnNode(INVOKESTATIC,"net/campstudio/renaissance/GreenTheme","logo","(Ljava/lang/Object;)V",false));m.instructions.insert(i,code);logos++;
+                }
+            }
+            ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(w);Files.write(path,w.toByteArray());
+        }
+        if(replacements<30||logos!=1||subtitles!=1)throw new IllegalStateException("Green palette patch shape mismatch "+replacements+"/"+logos+"/"+subtitles);
+        System.out.println("Green tablet palette: "+replacements+" colour constants; logo ink and screen light updated");
     }
 }

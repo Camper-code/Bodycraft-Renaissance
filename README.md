@@ -2,6 +2,14 @@
   <img src="docs/media/banner.jpg" alt="BODYCRAFT" width="100%">
 </p>
 
+<h2 align="center">RENAISSANCE</h2>
+
+<p align="center">
+  A custom BODYCRAFT edition: six independent procedural Deep Line sectors and a green tactical tablet.<br>
+  <a href="https://github.com/Camper-code/Bodycraft-Renaissance/releases/latest">Renaissance updates &amp; changelog</a><br>
+  <sub>Based on BODYCRAFT by MrStiv2 / Artem. Original project and credits are retained below.</sub>
+</p>
+
 <p align="center">
   <b>A bodycam shooter built in Minecraft.</b><br>
   Every round is seen through a body camera: lens, grain, shaking hands and reloads that go wrong under fire.
@@ -19,7 +27,7 @@
 
 <p align="center">
   <sub>One click downloads the launcher. It installs BODYCRAFT, keeps it updated and opens Minecraft with the BODYCRAFT profile selected.<br>
-  Minecraft 1.21.1 · NeoForge 21.1.267 · <a href="https://github.com/MrStiv2/BODYCRAFT/releases">All releases and changelogs</a></sub>
+  Minecraft 1.21.1 · NeoForge 21.1.267 · <a href="https://github.com/Camper-code/Bodycraft-Renaissance/releases">Renaissance releases and changelogs</a></sub>
 </p>
 
 <br>
@@ -86,6 +94,13 @@ Under fire your hands stop being steady. When a fight gets close, reloads go wro
     <td><sub><b>Changelogs</b> of every release, styled like the in-game field tablet.</sub></td>
   </tr>
 </table>
+
+## Renaissance update source
+
+In the existing launcher open **Settings → Updates → Update source**, paste
+`https://github.com/Camper-code/Bodycraft-Renaissance/releases/latest/download/bodycraft-update.json`
+and save. The game release is **Renaissance 1.4.2** (numeric versions are required by the launcher).
+Official download buttons below install the upstream launcher; they do not automatically select this fork.
 
 ## Install
 

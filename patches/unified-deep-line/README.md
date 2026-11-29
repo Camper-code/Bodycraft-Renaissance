@@ -1,4 +1,4 @@
-# Unified Deep Line (Renaissance 2)
+# Unified Deep Line / Green Renaissance 1.4.2
 
 Target: the exact BODYCRAFT 1.4.1 distributed JAR, SHA-256
 `cdc906d20402e6101fc8bb7051b1d100a19e107b868814d05a523a01815fc5b0`.
@@ -36,7 +36,7 @@ JAVA_HOME=/path/to/jdk python3 patches/unified-deep-line/build.py \
   --out /tmp/bodycraft-renaissance.jar
 ```
 
-Only seven JAR entries are changed/added (recorded in the adjacent build JSON).
+The adjacent build JSON records all modified entries. Use `--green-tablet --version 1.4.2` for the current green edition, including common logo subtitle and fork changelog API.
 Unrelated classes/assets are preserved. The pack's mods-lock SHA must be updated
 when distributing this JAR, retaining the original filename for safe replacement.
 
