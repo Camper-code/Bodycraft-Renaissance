@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a numeric-version update pack from a previous verified Renaissance pack."""
 import argparse,hashlib,json,pathlib,zipfile
-p=argparse.ArgumentParser();p.add_argument('previous',type=pathlib.Path);p.add_argument('jar',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);a=p.parse_args()
-version='1.4.4';name=f'BodyCraft-Renaissance-{version}-NeoForge-1.21.1.zip';a.out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser();p.add_argument('previous',type=pathlib.Path);p.add_argument('jar',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);p.add_argument('--version',default='1.4.4');p.add_argument('--notes-file',type=pathlib.Path);p.add_argument('--notes-uk-file',type=pathlib.Path);a=p.parse_args()
+version=a.version;name=f'BodyCraft-Renaissance-{version}-NeoForge-1.21.1.zip';a.out.mkdir(parents=True,exist_ok=True)
 notes='''# Bodycraft Renaissance 1.4.4 — Quality of Life
 
 - Host-controlled Quality of Life: hitmarker, red enemy frames with the same visibility/projection rules as friendly frames, heading-up minimap, unvisited-room outlines, and exit-direction arrow. Guests receive the host settings and cannot change them; settings persist with the world.
@@ -13,6 +13,7 @@ notes='''# Bodycraft Renaissance 1.4.4 — Quality of Life
 
 Use a separate Renaissance instance/profile alongside original BODYCRAFT. All co-op players must update. Existing saves/settings are preserved. Original BODYCRAFT by MrStiv2 / Artem; original credits retained.
 '''
+if a.notes_file: notes=a.notes_file.read_text()
 jarname=f'bodycraft-neoforge-1.21.1-{version}.jar';jardata=a.jar.read_bytes();jarsha=hashlib.sha256(jardata).hexdigest()
 with zipfile.ZipFile(a.previous) as z:
  assert z.testzip() is None
@@ -25,6 +26,7 @@ with zipfile.ZipFile(a.previous) as z:
    info=zipfile.ZipInfo(key,(2026,11,29,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
    out.writestr(info,changes[key] if key in changes else z.read(key))
 pack=a.out/name;manifest={'schema':1,'version':version,'minecraft':'1.21.1','neoforge':'21.1.267','pack':{'url':f'https://github.com/Camper-code/Bodycraft-Renaissance/releases/download/v{version}/{name}','size':pack.stat().st_size,'sha256':hashlib.sha256(pack.read_bytes()).hexdigest()},'changelog':{'en':notes,'uk':'## Renaissance 1.4.4 — Quality of Life\n\nП’ять налаштувань хоста: хітмаркер, червоні рамки ворогів, мінімапа за напрямком погляду, невідвідані кімнати та стрілка виходу. На сервері діють налаштування хоста. Мінімапа прозора, контурна, знизу ліворуч; стак із бронею й дроном. Білі скрині з обводкою 1 px, бірюзові двері, без світлого маркування сходів. Виправлено шрифт і відступ підзаголовка завантаження. Renaissance використовує окрему збірку й профіль, не замінюючи оригінал.'}}
+if a.notes_uk_file: manifest['changelog']['uk']=a.notes_uk_file.read_text()
 (a.out/'bodycraft-update.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n');(a.out/'NOTES.md').write_text(notes)
 with zipfile.ZipFile(pack) as z:
  assert z.testzip() is None and hashlib.sha256(z.read('BodyCraft/mods/'+jarname)).hexdigest()==jarsha

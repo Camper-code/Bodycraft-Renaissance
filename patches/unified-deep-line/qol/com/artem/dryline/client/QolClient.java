@@ -61,9 +61,11 @@ public final class QolClient {
             if(x>=Math.min(room.from().getX(),room.to().getX())&&x<Math.max(room.from().getX(),room.to().getX())+1&&z>=Math.min(room.from().getZ(),room.to().getZ())&&z<Math.max(room.from().getZ(),room.to().getZ())+1)visited.add(i);
         }
     }
+    // Match the flashlight's FieldLighting.REACH (19 blocks), independent of its toggle.
+    public static double indicatorReach(){return 19.0;}
     public static void settings(Object screen){
         TabletScreen s=(TabletScreen)screen;
-        s.control(66,254,422,24,Component.literal("Quality of Life"),false,b->Minecraft.getInstance().setScreen(new QolScreen((Screen)s)));
+        s.control(66,238,422,20,Component.literal("Quality of Life"),false,b->Minecraft.getInstance().setScreen(new QolScreen((Screen)s)));
     }
     public static boolean host(){LineNetwork.Status status=LineClient.currentStatus();return synced&&status!=null&&status.host();}
     public static final class QolScreen extends Screen {

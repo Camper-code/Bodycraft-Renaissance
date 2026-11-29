@@ -32,7 +32,7 @@ public final class EnemyFrames {
     private static final int GREEN = 0xffef5350;
     private static final float NEAR = 0.06f;
     private static final double MIN_DISTANCE = 1.6;
-    private static final double MAX_DISTANCE = 96.0;
+    private static final double MAX_DISTANCE = 19.0;
     private static final Matrix4f VIEW_PROJECTION = new Matrix4f();
     private static final Vector4f[] CLIP_CORNERS = new Vector4f[8];
     private static final Vector4f CLIPPED = new Vector4f();
@@ -74,7 +74,7 @@ public final class EnemyFrames {
 
     static boolean inView(AABB bounds, Vec3 eye) {
         double distance = bounds.getCenter().distanceTo(eye);
-        if (distance < 1.6 || distance > 96.0) {
+        if (distance < 1.6 || distance > QolClient.indicatorReach()) {
             return false;
         }
         AABB box = bounds.move(eye.reverse());

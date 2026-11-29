@@ -318,10 +318,11 @@ public final class Patch implements Opcodes {
 
     static void qol(Path root) throws Exception {
         String base="com/artem/dryline/client/",helper=base+"QolClient";
-        for(String file:List.of("OperationsScreen","DeepLineMap","TeammateFrames","MenuTheme","LineClient")) {
+        for(String file:List.of("OperationsScreen","DeepLineMap","TeammateFrames","MenuTheme","LineClient","TabletScreen","BodyMotion")) {
             Path p=root.resolve(base+file+".class");ClassNode c=new ClassNode();new ClassReader(Files.readAllBytes(p)).accept(c,0);
             List<MethodNode> added=new ArrayList<>();
             for(MethodNode m:c.methods) {
+                if(file.equals("TabletScreen")&&m.name.equals("brand"))m.instructions.insert(new IincInsnNode(2,-4));
                 if(file.equals("DeepLineMap")&&m.name.equals("rooms")) {
                     InsnList code=new InsnList();for(int n=0;n<3;n++)code.add(new VarInsnNode(ALOAD,n));code.add(new VarInsnNode(ILOAD,3));
                     code.add(new MethodInsnNode(INVOKESTATIC,helper,"rooms","(Lnet/minecraft/client/gui/GuiGraphics;Ljava/lang/Object;Ljava/lang/Object;I)V",false));code.add(new InsnNode(RETURN));straight(m,code);
@@ -332,6 +333,11 @@ public final class Patch implements Opcodes {
                     code.add(new MethodInsnNode(INVOKESTATIC,helper,"needle","(Ljava/lang/Object;FFLjava/lang/Object;DDF)V",false));code.add(new InsnNode(RETURN));straight(wrapper,code);added.add(wrapper);
                 }
                 for(AbstractInsnNode i:m.instructions.toArray()) {
+                    if(file.equals("TeammateFrames")&&m.name.equals("inView")&&i instanceof LdcInsnNode ldc&&Double.valueOf(96.0).equals(ldc.cst))m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,helper,"indicatorReach","()D",false));
+                    if(file.equals("BodyMotion")&&m.name.equals("followWeapon")&&i instanceof LdcInsnNode ldc&&ldc.cst instanceof Float f){
+                        if(f==.65f)ldc.cst=7.0f; // hip horizontal deadzone ~8 degrees, ADS unchanged
+                        if(f==.45f)ldc.cst=4.5f; // hip vertical deadzone ~5 degrees, ADS unchanged
+                    }
                     if(file.equals("OperationsScreen")&&m.name.equals("arrangeSettings")&&i.getOpcode()==RETURN){
                         InsnList code=new InsnList();code.add(new VarInsnNode(ALOAD,0));code.add(new MethodInsnNode(INVOKESTATIC,helper,"settings","(Ljava/lang/Object;)V",false));m.instructions.insertBefore(i,code);
                     }
