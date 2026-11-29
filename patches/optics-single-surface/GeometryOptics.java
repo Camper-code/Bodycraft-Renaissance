@@ -32,7 +32,7 @@ public final class GeometryOptics {
     private static float zoom=1,centerX,centerY,radiusX=.15f,radiusY=.24f;
     public static boolean enabled=true;
     // 0: strict matrix switch; 1: collapse source annulus to lens rim (same vertices).
-    public static int mode=Integer.getInteger("renaissance.optics.vertexMode",0);
+    public static int mode=Integer.getInteger("renaissance.optics.vertexMode",3);
     public static long frames;
     public static boolean lastWorldActive;
     public static int diagnosticMode;

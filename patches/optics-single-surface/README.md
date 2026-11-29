@@ -75,3 +75,9 @@ Final isolated AppleM4 run:24models/37modes ×3poses =111normal frames +111diagn
 Measured captured model centre vs raw stencil fit:0.007–2.157px across99active optical captures. This is NOT a bound on the final visible image under motion. Opaque model tubes and native shading can shrink/offset the visible hole; white/colour probes freeze the camera for a few frames and carry separate poses. Their registered pixel metrics are diagnostic only, not same-frame exact alignment proof. Safety insets and one-frame capture/prediction latency remain visible as a small edge discrepancy in some moving views. No claim of perfect abrupt motion or owner acceptance of all images.
 
 QA stopped and its4original runtime files restored/hash-verified. Candidate remains an experiment on this branch; no owner installation, release/feed modification or M1performance claim. Full data,333original final PNGs, analysis, tools, build hashes and restore proof: workspace `research/bodycraft-renaissance-20261129/single-surface/all-scopes-41755/`.
+
+## Owner41779 — promoted release1.5.2
+
+The historical experiment statements above describe the pre-release state. Release1.5.2 promotes the full installed-set candidate, selects geometric fragment clip mode3 by default (no launcher JVM flag needed), and uses numeric TOML metadata. No calibration/shader changes from44c370f. Build with the documented dependency flags plus `--version 1.5.2`; package using `package.py --base-pack <verified151pack> --built <build-output> --out <release-dir>`. Package updates both bundled TaCZ and lock hash, validates all included lock entries, and excludes QA addons. Release notes retain the one-frame moving-edge limitation.
+
+Delivery ledger: workspace research/bodycraft-renaissance-20261129/release152/LEDGER.md.
