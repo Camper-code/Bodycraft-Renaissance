@@ -4,7 +4,7 @@ import argparse, hashlib, json, subprocess, zipfile
 p=argparse.ArgumentParser()
 for name in ('body-base','tacz-base','classpath','java-home','asm','asm-tree','mixinextras','out'):
     p.add_argument('--'+name,required=True,type=Path)
-p.add_argument("--version",default="1.5.2-vertex-experiment")
+p.add_argument("--version",default="1.5.3-instanced-experiment")
 a=p.parse_args();src=Path(__file__).resolve().parent;out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
 stable=src.parent/'optics151'
 assert hashlib.sha256(a.body_base.read_bytes()).hexdigest()=='2cebe7ded4e3900f1c4f420f0dc3caade3da68a7a0a91d8fd0988905e47f8d4f','unexpected body base'
@@ -19,11 +19,11 @@ def writejar(base,dest,changes):
             info=zipfile.ZipInfo(n,(2026,11,29,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;o.writestr(info,changes[n] if n in changes else z.read(n))
 def patch(z,name,program,changes):
     f=out/Path(name).name;f.write_bytes(z.read(name));run(a.java_home/'bin/java','-cp',str(tools)+':'+asm+':'+cp,program,f);changes[name]=f.read_bytes()
-compile([src/'GeometryOptics.java',src/'LensClipShader.java',src/'GeometryMixinPlugin.java',*[f for f in (stable/'geometry').glob('*.java') if f.name not in ('GeometryOptics.java','GeometryMixinPlugin.java')],src.parent/'unified-deep-line/qol/com/artem/dryline/client/GunPivot.java'],classes,cp)
+compile([src/'GeometryOptics.java',src/'LensClipShader.java',src/'InstancedOptics.java',src/'InstancedDrawMixin.java',src/'GeometryMixinPlugin.java',*[f for f in (stable/'geometry').glob('*.java') if f.name not in ('GeometryOptics.java','GeometryMixinPlugin.java')],src.parent/'unified-deep-line/qol/com/artem/dryline/client/GunPivot.java'],classes,cp)
 compile([stable/n for n in ('PatchOptics.java','PatchGrade.java')]+[src/'PatchBounds.java',src/'PatchApertureGeometry.java'],tools,asm)
 changes={str(f.relative_to(classes)):f.read_bytes() for f in classes.rglob('*.class')}
 changes['assets/bodycraft/optics-apertures.properties']=(src/'optics-apertures.properties').read_bytes()
-changes['renaissance.geometry.mixins.json']=json.dumps({'plugin':'net.campstudio.renaissance.optics.GeometryMixinPlugin','required':True,'minVersion':'0.8','package':'net.campstudio.renaissance.optics','compatibilityLevel':'JAVA_21','client':['ProgramLinkMixin','WorldProjectionMixin','VeilProjectionMixin'],'injectors':{'defaultRequire':1}}).encode()
+changes['renaissance.geometry.mixins.json']=json.dumps({'plugin':'net.campstudio.renaissance.optics.GeometryMixinPlugin','required':True,'minVersion':'0.8','package':'net.campstudio.renaissance.optics','compatibilityLevel':'JAVA_21','client':['ProgramLinkMixin','WorldProjectionMixin','VeilProjectionMixin','InstancedDrawMixin'],'injectors':{'defaultRequire':1}}).encode()
 with zipfile.ZipFile(a.body_base) as z:
     patch(z,'com/artem/dryline/client/mixin/FieldLightingMixin.class','PatchGrade',changes)
     changes['META-INF/neoforge.mods.toml']=z.read('META-INF/neoforge.mods.toml').replace(b'version="1.5.0"',('version="'+a.version+'"').encode())+b'\n[[mixins]]\nconfig="renaissance.geometry.mixins.json"\n'

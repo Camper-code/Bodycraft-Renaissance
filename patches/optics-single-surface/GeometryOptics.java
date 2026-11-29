@@ -22,6 +22,14 @@ import java.util.regex.Pattern;
 public final class GeometryOptics {
     private static final int BINDING=15;
     private static final Map<Shader,int[]> pending=new WeakHashMap<>();
+    private static final Set<Integer> instancedPrograms=new HashSet<>();
+    private static boolean boundInstanced;
+    public static long instancedDraws;
+    public static void useProgram(int id){boundInstanced=instancedPrograms.contains(id);}
+    public static boolean drawElements(int type,int count,int format,long offset){
+        if(mode!=4||!live||!lastWorldActive||!boundInstanced)return false;
+        GL31.glDrawElementsInstanced(type,count,format,offset,2);instancedDraws++;return true;
+    }
     private static int ubo,maskTexture,maskWidth,maskHeight;
     private static float maskX,maskY,maskW,maskH,maskGridW,maskGridH;
     private static boolean failed,live,ready,surfaceValid;
@@ -32,7 +40,7 @@ public final class GeometryOptics {
     private static float zoom=1,centerX,centerY,radiusX=.15f,radiusY=.24f;
     public static boolean enabled=true;
     // 0: strict matrix switch; 1: collapse source annulus to lens rim (same vertices).
-    public static int mode=Integer.getInteger("renaissance.optics.vertexMode",3);
+    public static int mode=Integer.getInteger("renaissance.optics.vertexMode",4);
     public static long frames;
     public static boolean lastWorldActive;
     public static int diagnosticMode;
@@ -65,7 +73,7 @@ public final class GeometryOptics {
         if(ubo==0){ubo=GL15.glGenBuffers();GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);GL15.glBufferData(GL31.GL_UNIFORM_BUFFER,160,GL15.GL_DYNAMIC_DRAW);}
         GL30.glBindBufferBase(GL31.GL_UNIFORM_BUFFER,BINDING,ubo);
         GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,ubo);
-        GL15.glBufferSubData(GL31.GL_UNIFORM_BUFFER,0,new float[]{active,zoom,cx,cy,rx,ry,mode,mode==3?apertureScale:1.15f,Minecraft.getInstance().getMainRenderTarget().width,Minecraft.getInstance().getMainRenderTarget().height,maskTexture!=0?1:0,Boolean.getBoolean("renaissance.optics.diagnostics")?1:0,maskX,maskY,maskW,maskH,maskGridW,maskGridH,contourShape(scopeKey)?1:0,0,capturedX,capturedY,radiusX,radiusY,ax,ay,bx,by,kBody,aspectBody,shearX,shearY,shiftX,shiftY,bodyActive,0,centerX,centerY,0,0});
+        GL15.glBufferSubData(GL31.GL_UNIFORM_BUFFER,0,new float[]{active,zoom,cx,cy,rx,ry,mode,mode>=3?apertureScale:1.15f,Minecraft.getInstance().getMainRenderTarget().width,Minecraft.getInstance().getMainRenderTarget().height,maskTexture!=0?1:0,Boolean.getBoolean("renaissance.optics.diagnostics")?1:0,maskX,maskY,maskW,maskH,maskGridW,maskGridH,contourShape(scopeKey)?1:0,0,capturedX,capturedY,radiusX,radiusY,ax,ay,bx,by,kBody,aspectBody,shearX,shearY,shiftX,shiftY,bodyActive,0,centerX,centerY,0,0});
         GL15.glBindBuffer(GL31.GL_UNIFORM_BUFFER,0);
     }
     public static void beforeLink(Shader shader) {
@@ -86,7 +94,9 @@ public final class GeometryOptics {
             // Veil may retain a prior injected shader. No duplicate wrappers.
             if(source.contains("renVertexOriginalMain"))return;
             String geometrySource=null;
-            if(mode==3){
+            if(mode==4){
+                source=InstancedOptics.vertex(source);
+            }else if(mode==3){
                 var sources=LensClipShader.make(source,GL11.glGetInteger(GL32.GL_MAX_GEOMETRY_TOTAL_OUTPUT_COMPONENTS));
                 System.out.println("[VERTEX-OPTICS] clip planes "+name+"="+sources.planes()+" components="+sources.components());
                 source=sources.vertex();geometrySource=sources.geometry();
@@ -123,7 +133,7 @@ public final class GeometryOptics {
             replacement=GL20.glCreateShader(GL20.GL_VERTEX_SHADER);GL20.glShaderSource(replacement,source);GL20.glCompileShader(replacement);
             if(GL20.glGetShaderi(replacement,GL20.GL_COMPILE_STATUS)==0)throw new IllegalStateException(GL20.glGetShaderInfoLog(replacement));
             if(geometrySource!=null){geometry=GL20.glCreateShader(GL32.GL_GEOMETRY_SHADER);GL20.glShaderSource(geometry,geometrySource);GL20.glCompileShader(geometry);if(GL20.glGetShaderi(geometry,GL20.GL_COMPILE_STATUS)==0)throw new IllegalStateException(GL20.glGetShaderInfoLog(geometry));}
-            if(geometry!=0){
+            if(geometry!=0||mode==4){
                 if(originalFragment==0)throw new IllegalStateException("no fragment shader");
                 fragment=GL20.glCreateShader(GL20.GL_FRAGMENT_SHADER);GL20.glShaderSource(fragment,LensClipShader.fragment(GL20.glGetShaderSource(originalFragment)));GL20.glCompileShader(fragment);
                 if(GL20.glGetShaderi(fragment,GL20.GL_COMPILE_STATUS)==0)throw new IllegalStateException(GL20.glGetShaderInfoLog(fragment));
@@ -143,7 +153,7 @@ public final class GeometryOptics {
         }else{
             int block=GL31.glGetUniformBlockIndex(p,"RenaissanceOptics");if(block!=-1)GL31.glUniformBlockBinding(p,block,BINDING);
             int sampler=GL20.glGetUniformLocation(p,"RenLensContour");if(sampler!=-1){int old=GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);GL20.glUseProgram(p);GL20.glUniform1i(sampler,15);GL20.glUseProgram(old);}
-            if(ubo==0)uniform(0);linked++;
+            if(ubo==0)uniform(0);linked++;if(mode==4)instancedPrograms.add(p);
             System.out.println("[VERTEX-OPTICS] linked "+((ShaderInstance)shader).getName()+(shaders[2]!=0?" single-surface local clipper":" no geometry stage"));
         }
         GL20.glDeleteShader(shaders[1]);if(shaders[2]!=0)GL20.glDeleteShader(shaders[2]);if(shaders[4]!=0)GL20.glDeleteShader(shaders[4]);

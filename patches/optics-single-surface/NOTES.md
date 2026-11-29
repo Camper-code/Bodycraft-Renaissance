@@ -1,8 +1,8 @@
-# Renaissance 1.5.2 — calibrated optics and weapon pivot
+# Renaissance 1.5.3 — faster geometric optics on Apple Silicon
 
-- Geometry magnification is clipped to the physical, moving scope aperture on one world surface, with bodycam distortion compensation; no digital upscale or second full-scene image.
-- Individual profiles for 24 installed scope models / 37 sight modes, including rectangular sensors and unmagnified secondary sights. The accepted standard 10x profile is preserved.
-- The weapon's own hip pivot has 33% more angular freedom before the torso takes over. Aim/reload handling is retained.
-- Native scope shading is retained; no additional dark ring. Small edge discrepancies can remain during abrupt motion because physical aperture capture has one-frame latency.
+- Replaces the full-scene geometry shader with hardware instancing only while aiming. HIP uses the ordinary single-instance draw. Still one CPU world submission and one output/depth surface; no digital upscale or second full-scene image.
+- Actual M1 same-scene measurements improve HIP from about27 to71FPS and ADS4.5x from24 to52FPS at2560×1502. Results depend on scene/resolution.
+- Retains calibrated24scope/37mode profiles, accepted standard10x, native ocular/thermal shading, bodycam compensation and expanded weapon pivot.
+- Existing one-frame aperture-capture edge limitation remains during abrupt motion.
 
-Separate Renaissance instance/profile. Existing saves/settings and original BODYCRAFT are preserved. Update all co-op clients. Original BODYCRAFT by MrStiv2 / Artem; original credits retained.
+Separate Renaissance instance/profile. Existing saves/settings and original BODYCRAFT preserved. Update all co-op clients. Original BODYCRAFT by MrStiv2 / Artem; original credits retained.

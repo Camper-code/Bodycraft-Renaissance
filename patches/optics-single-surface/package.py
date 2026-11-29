@@ -1,7 +1,7 @@
 """Package the verified numeric single-surface optics release; never ship QA addons."""
 from pathlib import Path
 import argparse,subprocess,json,zipfile,hashlib
-p=argparse.ArgumentParser();p.add_argument('--base-pack',required=True,type=Path);p.add_argument('--built',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--version',default='1.5.2');a=p.parse_args();src=Path(__file__).resolve().parent
+p=argparse.ArgumentParser();p.add_argument('--base-pack',required=True,type=Path);p.add_argument('--built',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--version',default='1.5.3');a=p.parse_args();src=Path(__file__).resolve().parent
 subprocess.run(['python3',str(src.parent/'unified-deep-line/release.py'),str(a.base_pack),str(a.built/f'bodycraft-neoforge-1.21.1-{a.version}.jar'),str(a.out),'--version',a.version,'--notes-file',str(src/'NOTES.md'),'--notes-uk-file',str(src/'NOTES-uk.md')],check=True)
 pack=a.out/f'BodyCraft-Renaissance-{a.version}-NeoForge-1.21.1.zip';tmp=pack.with_suffix('.tmp');tacz=a.built/'tacz-neoforge-1.21.1-1.2.0-hotfix.jar';sha=lambda b:hashlib.sha256(b).hexdigest()
 with zipfile.ZipFile(pack) as z:
