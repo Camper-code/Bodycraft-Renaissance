@@ -22,3 +22,10 @@ Old empty launcher history cache was backed up and fetch timestamp expired after
 - M1 actual native launcher history fetch2026-11-29T12:32:41.058695+01:00 contains version1.4.2, title “Bodycraft Renaissance 1.4.2 — Green Renaissance”. Changelog delivery verified through launcher's own persisted cache, not just GitHub.
 - Owner's Minecraft process was present after installation; left untouched. Own isolated M4 QA game stopped.
 - No remaining required blockers. M1 pixel screenshot verification remains unavailable from SSH; do not confuse exact PNG/installer/cache evidence with it.
+
+## Superseding follow-up 41519 — 1.4.3 ready; installation BLOCKED
+- Owner screenshot revealed primary button hover remained red (normal state was green). JVM encodes -29810 / FFFF8B8E with SIPUSH, not LDC; palette previously rewrote only LDC. Both encodings now mapped. No change to REC or game logic.
+- Actual 1.4.3 isolated M4 QA explicitly focuses Start match before rendering; menu-hover143.png visually reviewed: highlight is green. All6 generators, combat and transition pass again. Native bytecode confirms hover value -7213910, normal value -12010123.
+- Published latest v1.4.3 at source cacd823; jar2481ac9607875a25cfb7c831d6e28700c95b5e5da06494867e3e34c3aaad911c, packfedbca13c5a728e0b14bd65253617ef4c66a973ed2bf3a1377d249fa1bfeb26d (23339583bytes).
+- M1 native installer reached update fetch and correctly refused: “BODYCRAFT is running. Save and close Minecraft before updating it”. No bypass/no forced game termination. Installed version remains1.4.2. Do NOT claim 1.4.3 installed.
+- Owner action/resume: save+close Minecraft, then rerun supported --install-into against existing Minecraft root. Verify single1.4.3jar and above SHA, marker1.4.3, world preservation. Original59 save hashes no longer authoritative for current user play; take fresh snapshot before next install.
