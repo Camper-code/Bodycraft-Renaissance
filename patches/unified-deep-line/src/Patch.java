@@ -338,12 +338,10 @@ public final class Patch implements Opcodes {
                 for(AbstractInsnNode i:m.instructions.toArray()) {
                     if(file.equals("TeammateFrames")&&m.name.equals("inView")&&i instanceof LdcInsnNode ldc&&Double.valueOf(96.0).equals(ldc.cst))m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,helper,"indicatorReach","()D",false));
                     if(file.equals("BodyMotion")&&m.name.equals("followWeapon")&&i instanceof LdcInsnNode ldc&&ldc.cst instanceof Float f){
-                        if(f==.65f)ldc.cst=3.5f; // smaller hip deadzone ~4 degrees
-                        if(f==.45f)ldc.cst=2.25f;
-                        if(f==.08f)ldc.cst=1.125f; // ADS deadzone half hip size
-                        if(f==.1f&&i.getPrevious() instanceof LdcInsnNode prev&&prev.cst instanceof Float pf&&(pf==.65f||pf==3.5f))ldc.cst=1.75f;
-                        if(f==6.5f)ldc.cst=17f; // ADS safety cap must exceed the deadzone
-                        if(f==4f)ldc.cst=10f;
+                        if(f==.65f)ldc.cst=5.25f; // owner41626: hip zone +50% from147
+                        if(f==.45f)ldc.cst=3.375f;
+                        if(f==.08f)ldc.cst=.55f; // small ADS zone; original angular lag retained
+                        if(f==.1f&&i.getPrevious() instanceof LdcInsnNode prev&&prev.cst instanceof Float pf&&(pf==.65f||pf==5.25f))ldc.cst=.85f;
                     }
                     if(file.equals("BodyMotion")&&m.name.equals("applyWeaponInertia")&&i instanceof MethodInsnNode invoke&&invoke.name.equals("rotateAround")){
                         m.instructions.insertBefore(i,new VarInsnNode(ALOAD,0));m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,base+"GunPivot","rotate","(Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Quaternionf;FFFLnet/minecraft/client/player/LocalPlayer;)V",false));

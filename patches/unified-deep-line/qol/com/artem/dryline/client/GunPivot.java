@@ -1,6 +1,8 @@
 package com.artem.dryline.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.tacz.guns.api.item.IGun;
+import com.tacz.guns.api.client.gameplay.IClientPlayerGunOperator;
+import net.minecraft.util.Mth;
 import com.tacz.guns.client.model.BedrockGunModel;
 import com.tacz.guns.client.model.bedrock.BedrockPart;
 import net.minecraft.client.Minecraft;
@@ -20,7 +22,9 @@ public final class GunPivot {
   var id=item==null?null:item.getGunId(held);
   if(!java.util.Objects.equals(gun,id)){gun=id;sampled=false;}
   boolean reload=BodyMotion.reloadPoseWeight()>0;
-  if(!reload&&sampled){x=center.x;y=center.y;z=center.z;}
+  float ads=(float)Mth.smoothstep(Mth.clamp(IClientPlayerGunOperator.fromLocalPlayer(player).getClientAimingProgress(1f),0f,1f));
+  if(!reload&&sampled){x=Mth.lerp(ads,center.x,x);y=Mth.lerp(ads,center.y,y);z=Mth.lerp(ads,center.z,z);}
+  if(!reload)pose.translate(0f,-.08f*(1f-ads),0f);
   pose.rotateAround(rotation,x,y,z);
   inverseHead.set(pose.last().pose()).invert();awaiting=!reload&&player==Minecraft.getInstance().player;
  }
