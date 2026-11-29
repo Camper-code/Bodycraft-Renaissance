@@ -38,8 +38,11 @@
   <img src="docs/media/shot-glock-church-front.jpg" alt="Glock 17 in front of the Bell Ridge church" width="100%">
 </p>
 
-## Renaissance 1.4.4
+## Renaissance 1.4.5
 
+- Vanilla block illumination with near-only brightness boost and fast subtle shimmer; camera exposure unchanged.
+- Ally/enemy frames limited to the flashlight reach (19 blocks). Hip camera deadzone, with ADS/reload behavior preserved.
+- Fixed QoL/Close overlap and logo/separator spacing.
 - Host-controlled hitmarker, red enemy frames, transparent heading-up contour minimap, unvisited-room outlines and exit arrow.
 - White outlined crates, turquoise doors, neutral stairs. Font-independent loading subtitle.
 - Separate green launcher, Minecraft profile and game directory: original BODYCRAFT remains independent.
