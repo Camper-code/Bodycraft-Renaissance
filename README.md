@@ -38,7 +38,9 @@
   <img src="docs/media/shot-glock-church-front.jpg" alt="Glock 17 in front of the Bell Ridge church" width="100%">
 </p>
 
-## Renaissance 1.5.3
+## Renaissance 1.5.4
+
+- Stronger shooting response: native recoil +40%, a small damped camera impulse (gentler ADS), and player-shot dispersion −15%. Enemy accuracy, damage, fire rate and reload/free-aim handling are unchanged.
 
 - Geometry-shader-free optics: one normal indexed draw in HIP, two hardware instances within the same draw during ADS. Actual M1 same-scene tests: ~27→71FPS HIP and ~24→52FPS ADS4.5× at2560×1502. Calibrated24scope/37mode profiles and the accepted10× reference are retained.
 - Geometry-projected optical zoom stays inside the physical lens; the surrounding view keeps its normal FOV. New detail is rasterized rather than enlarging the ordinary image. One CPU world submission, additional GPU projection work; original reticles and thermal/night modes retained.
