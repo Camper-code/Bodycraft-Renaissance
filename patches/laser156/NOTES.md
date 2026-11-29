@@ -6,4 +6,5 @@
 - Favela shroomlights now contribute surrounding point lighting. ADS deadzone is halved; HIP is unchanged.
 - Closed crate map icons have a cornerless white outline; opened crates are a single gray pixel with no outline, including the minimap.
 - Reload exit now blends the normal hold translation and weapon pivot continuously, eliminating the terminal pose switch without changing reload timing.
+- Quality of Life controls are now an in-place page inside the held tablet, with host permissions, live toggles and a return to Settings; no Minecraft menu is opened.
 - Retains recoil, accuracy tuning and optimized optics. Existing saves/settings and original BODYCRAFT are preserved.
