@@ -335,8 +335,11 @@ public final class Patch implements Opcodes {
                 for(AbstractInsnNode i:m.instructions.toArray()) {
                     if(file.equals("TeammateFrames")&&m.name.equals("inView")&&i instanceof LdcInsnNode ldc&&Double.valueOf(96.0).equals(ldc.cst))m.instructions.set(i,new MethodInsnNode(INVOKESTATIC,helper,"indicatorReach","()D",false));
                     if(file.equals("BodyMotion")&&m.name.equals("followWeapon")&&i instanceof LdcInsnNode ldc&&ldc.cst instanceof Float f){
-                        if(f==.65f)ldc.cst=7.0f; // hip horizontal deadzone ~8 degrees, ADS unchanged
-                        if(f==.45f)ldc.cst=4.5f; // hip vertical deadzone ~5 degrees, ADS unchanged
+                        if(f==.65f)ldc.cst=7.0f; // shared hip/ADS horizontal deadzone ~8 degrees
+                        if(f==.45f||f==.08f)ldc.cst=4.5f; // shared hip/ADS vertical deadzone ~5 degrees
+                        if(f==.1f&&i.getPrevious() instanceof LdcInsnNode prev&&prev.cst instanceof Float pf&&(pf==.65f||pf==7f))ldc.cst=7f;
+                        if(f==6.5f)ldc.cst=17f; // ADS safety cap must exceed the deadzone
+                        if(f==4f)ldc.cst=10f;
                     }
                     if(file.equals("OperationsScreen")&&m.name.equals("arrangeSettings")&&i.getOpcode()==RETURN){
                         InsnList code=new InsnList();code.add(new VarInsnNode(ALOAD,0));code.add(new MethodInsnNode(INVOKESTATIC,helper,"settings","(Ljava/lang/Object;)V",false));m.instructions.insertBefore(i,code);
